@@ -151,7 +151,7 @@
                             <ui:Button name="AspectRatioLocked" tooltip="Disable constrained proportions" class="iconButton" style="display: none; width: 18px;">
                                 <ui:VisualElement class="link-icon" style="flex-grow: 1; flex-shrink: 0;"/>
                             </ui:Button>
-                            <ui:Button name="AspectRatioUnlocked" tooltip="Enable constrained proportions" multiline="true" class="iconButton" style="display: flex; width: 18px;">
+                            <ui:Button name="AspectRatioUnlocked" tooltip="Enable constrained proportions" class="iconButton" style="display: flex; width: 18px;">
                                 <ui:VisualElement class="unlink-icon" style="flex-grow: 1; flex-shrink: 0;"/>
                             </ui:Button>
                         </ui:GroupBox>

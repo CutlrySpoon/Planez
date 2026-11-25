@@ -13,7 +13,7 @@
         </ui:GroupBox>
         <ui:GroupBox name="Content" class="container content" style="padding-top: 0; display: flex;">
             <ui:GroupBox name="Footer" class="customToolbar footer">
-                <uie:ToolbarButton text="v3.2.0b" display-tooltip-when-elided="true" name="AssetLink" tooltip="Click to check if there are updates available." class="version"/>
+                <uie:ToolbarButton text="v3.3.0" display-tooltip-when-elided="true" name="AssetLink" tooltip="Click to check if there are updates available." class="version"/>
                 <uie:ToolbarButton text="Documentation" display-tooltip-when-elided="true" name="Documentation" tooltip="Better Transform Documentation."/>
                 <uie:ToolbarButton text="Other Assets" display-tooltip-when-elided="true" name="OtherAssetsLink" tooltip="Checkout other awesome assets."/>
             </ui:GroupBox>

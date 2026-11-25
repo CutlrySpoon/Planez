@@ -1869,15 +1869,9 @@ namespace TinyGiantStudio.BetterInspector
                 _worldScaleField.tooltip = WorldScaleReadOnlyTooltip;
             }
 
-            _localScaleField.schedule.Execute(() =>
-            {
-                _localScaleField.RegisterValueChangedCallback(ev => { SetLocalScale(ev.newValue); });
-            }).ExecuteLater(100);
+            _localScaleField.schedule.Execute(() => { _localScaleField.RegisterValueChangedCallback(ev => { SetLocalScale(ev.newValue); }); }).ExecuteLater(100);
 
-            _worldScaleField.schedule.Execute(() =>
-            {
-                _worldScaleField.RegisterValueChangedCallback(ev => { SetWorldScale(transform, ev.newValue); });
-            }).ExecuteLater(100);
+            _worldScaleField.schedule.Execute(() => { _worldScaleField.RegisterValueChangedCallback(ev => { SetWorldScale(transform, ev.newValue); }); }).ExecuteLater(100);
 
             _boundLocalScaleField = _scaleGroupBox.Q<Vector3Field>("BoundLocalScale");
             //This makes sure the binding operation is done before the callback is registered to avoid it calling the change
@@ -2468,13 +2462,7 @@ namespace TinyGiantStudio.BetterInspector
                 _sizeFoldout.style.display = DisplayStyle.Flex;
             else _sizeFoldout.style.display = DisplayStyle.None;
 
-            _sizeFoldoutField.schedule.Execute(() =>
-            {
-                _sizeFoldoutField.RegisterValueChangedCallback(_ =>
-                {
-                    _sizeFoldoutField.schedule.Execute(SetSizeAsync).ExecuteLater(500);
-                });
-            }).ExecuteLater(100);
+            _sizeFoldoutField.schedule.Execute(() => { _sizeFoldoutField.RegisterValueChangedCallback(_ => { _sizeFoldoutField.schedule.Execute(SetSizeAsync).ExecuteLater(500); }); }).ExecuteLater(100);
 
             _sizeCenterFoldoutGroup.SetEnabled(false);
             _sizeAspectRatioLocked = _sizeFoldout.Q<Button>("AspectRatioLocked");
@@ -2853,7 +2841,7 @@ namespace TinyGiantStudio.BetterInspector
                                 _sizeFoldoutInformationLabel.text = _betterTransformSettings.CurrentSizeType switch
                                 {
                                     BetterTransformSettings.SizeType.Filter when transform.GetComponent<Renderer>() !=
-                                        null =>
+                                                                                 null =>
                                         "Size is hidden because size type of filter is selected and this object has a renderer.",
                                     BetterTransformSettings.SizeType.Renderer when
                                         _betterTransformSettings.ignoreParticleAndVFXInSizeCalculation &&
@@ -2886,9 +2874,9 @@ namespace TinyGiantStudio.BetterInspector
                                             transform.GetComponent<Renderer>() != null =>
                                             "Size is hidden because size type of filter is selected and this object has a renderer.",
                                         BetterTransformSettings.SizeType.Renderer when _betterTransformSettings
-                                                .ignoreParticleAndVFXInSizeCalculation &&
-                                            (transform.GetComponent<ParticleSystem>() != null ||
-                                             transform.GetComponent<VisualEffect>()) =>
+                                                                                           .ignoreParticleAndVFXInSizeCalculation &&
+                                                                                       (transform.GetComponent<ParticleSystem>() != null ||
+                                                                                        transform.GetComponent<VisualEffect>()) =>
                                             "Size is hidden because the size of particle systems and visual effect are ignored in setting.",
                                         _ => "Size is hidden because this object has no mesh with size."
                                     };
@@ -3318,24 +3306,10 @@ namespace TinyGiantStudio.BetterInspector
             assetGuidLabel.style.display = DisplayStyle.None;
 
             if (!_thisIsAnAsset || !_betterTransformSettings.showAssetGuid) return;
-            string myGuid = GetObjectID();
+            string myGuid = NoteUtility.GetUserFriendlyID(transform);
             assetGuidLabel.text = myGuid;
             assetGuidLabel.tooltip = "GUID\n" + myGuid;
             assetGuidLabel.style.display = DisplayStyle.Flex;
-        }
-
-        /// <summary>
-        ///     Returns a unique identifier for the object.
-        ///     If the object is a persistent asset, returns its GUID.
-        ///     Otherwise, returns the instance ID (as a string) for scene objects or non-persistent objects.
-        /// </summary>
-        string GetObjectID()
-        {
-            if (!AssetDatabase.Contains(transform)) return transform.GetInstanceID().ToString();
-            // ReSharper disable once NotAccessedOutParameterVariable
-            long localID; //Required in Unity 2022 or before
-            AssetDatabase.TryGetGUIDAndLocalFileIdentifier(target, out string guid, out localID);
-            return guid;
         }
 
         #endregion Notes
@@ -3726,10 +3700,7 @@ namespace TinyGiantStudio.BetterInspector
 
             Toggle foldoutToggle = _settingsFoldout.Q<Toggle>("FoldoutToggle");
             foldoutToggle.SetValueWithoutNotify(false);
-            foldoutToggle.schedule.Execute(() =>
-            {
-                foldoutToggle.RegisterValueChangedCallback(ev => { ToggleSettings(ev.newValue); });
-            }).ExecuteLater(1000);
+            foldoutToggle.schedule.Execute(() => { foldoutToggle.RegisterValueChangedCallback(ev => { ToggleSettings(ev.newValue); }); }).ExecuteLater(1000);
         }
 
         /// <summary>
@@ -3894,36 +3865,21 @@ namespace TinyGiantStudio.BetterInspector
 
             _roundPositionFieldToggle = settingsFoldoutContent.Q<Toggle>("RoundPositionFieldToggle");
             _roundPositionFieldToggle.SetValueWithoutNotify(_betterTransformSettings.roundPositionField);
-            _roundPositionFieldToggle.schedule.Execute(() =>
-            {
-                _roundPositionFieldToggle.RegisterValueChangedCallback(_ => { TogglePositionFieldRounding(); });
-            }).ExecuteLater(200);
+            _roundPositionFieldToggle.schedule.Execute(() => { _roundPositionFieldToggle.RegisterValueChangedCallback(_ => { TogglePositionFieldRounding(); }); }).ExecuteLater(200);
 
             _roundRotationFieldToggle = settingsFoldoutContent.Q<Toggle>("RoundRotationFieldToggle");
             _roundRotationFieldToggle.SetValueWithoutNotify(_betterTransformSettings.roundRotationField);
-            _roundRotationFieldToggle.schedule.Execute(() =>
-            {
-                _roundRotationFieldToggle.RegisterValueChangedCallback(_ => { ToggleRotationFieldRounding(); });
-            }).ExecuteLater(250);
+            _roundRotationFieldToggle.schedule.Execute(() => { _roundRotationFieldToggle.RegisterValueChangedCallback(_ => { ToggleRotationFieldRounding(); }); }).ExecuteLater(250);
 
             _maxChildCountForSizeCalculation =
                 settingsFoldoutContent.Q<IntegerField>("MaxChildCountForSizeCalculation");
             _maxChildCountForSizeCalculation.SetValueWithoutNotify(_betterTransformSettings
                 .MaxChildCountForSizeCalculation);
-            _maxChildCountForSizeCalculation.schedule.Execute(() =>
-            {
-                _maxChildCountForSizeCalculation.RegisterValueChangedCallback(ev =>
-                {
-                    _betterTransformSettings.MaxChildCountForSizeCalculation = ev.newValue;
-                });
-            }).ExecuteLater(1000);
+            _maxChildCountForSizeCalculation.schedule.Execute(() => { _maxChildCountForSizeCalculation.RegisterValueChangedCallback(ev => { _betterTransformSettings.MaxChildCountForSizeCalculation = ev.newValue; }); }).ExecuteLater(1000);
 
             _roundScaleFieldToggle = settingsFoldoutContent.Q<Toggle>("RoundScaleFieldToggle");
             _roundScaleFieldToggle.SetValueWithoutNotify(_betterTransformSettings.roundScaleField);
-            _roundScaleFieldToggle.schedule.Execute(() =>
-            {
-                _roundScaleFieldToggle.RegisterValueChangedCallback(_ => { ToggleScaleFieldRounding(); });
-            }).ExecuteLater(300);
+            _roundScaleFieldToggle.schedule.Execute(() => { _roundScaleFieldToggle.RegisterValueChangedCallback(_ => { ToggleScaleFieldRounding(); }); }).ExecuteLater(300);
 
             Toggle sizeFoldoutToggle = settingsFoldoutContent.Q<Toggle>("ShowSizeFoldoutToggle");
             SetupSizeFoldoutToggle(settingsFoldoutContent, sizeFoldoutToggle);
@@ -4245,7 +4201,8 @@ namespace TinyGiantStudio.BetterInspector
                     if (!_betterTransformSettings.showAssetGuid) return;
                     if (!_thisIsAnAsset) return;
                     idLabel.style.display = DisplayStyle.Flex;
-                    string id = GetObjectID();
+
+                    string id = NoteUtility.GetUserFriendlyID(transform);
                     idLabel.text = id;
                     idLabel.tooltip = "GUID\n" + id;
                 });
@@ -4297,10 +4254,7 @@ namespace TinyGiantStudio.BetterInspector
 
 
             Button scaleSettingsButton = settingsFoldoutContent.Q<Button>("ScaleSettingsButton");
-            scaleSettingsButton.clicked += () =>
-            {
-                SettingsService.OpenProjectSettings("Project/Tiny Giant Studio/Scale Settings");
-            };
+            scaleSettingsButton.clicked += () => { SettingsService.OpenProjectSettings("Project/Tiny Giant Studio/Scale Settings"); };
 
             Toggle autoSizeUpdate = settingsFoldoutContent.Q<Toggle>("ConstantlyUpdateSize");
             autoSizeUpdate.SetValueWithoutNotify(_betterTransformSettings.ConstantSizeUpdate);
