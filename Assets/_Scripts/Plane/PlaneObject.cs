@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 // Scriptable object for unique planes
 
@@ -16,7 +17,7 @@ public class PlaneObject : ScriptableObject
     [Space(5)]
 
     [Header("Visuals")]
-    public GameObject mesh;
+    public PlanePrefab plane;
     public AnimationCurve rollCurve;
     public float maxRollAngle;
     public float rollSensitivity;

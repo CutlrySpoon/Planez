@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 using static GameManager;
 
 // Plane flying physics controller
@@ -12,10 +13,13 @@ public class PlaneController : MonoBehaviour
     [Header("Plane")]
     [SerializeField] PlaneObject plane;
     [SerializeField] Transform meshParent;
+    [SerializeField] WeaponObject[] testingWeapons;
+    [SerializeField] WeaponPlacement[] testingWeaponPlacement;
 
     [Header("Input")]
     [SerializeField] InputActionReference steerAction;
     [SerializeField] InputActionReference throttleAction;
+    [SerializeField] InputActionReference shootAction;
 
     // Get plane settings from object
     GameObject _mesh;
@@ -42,6 +46,11 @@ public class PlaneController : MonoBehaviour
     float _currentRoll;
     float _rollVelocity;
 
+    // Weapon
+    List <WeaponObject> _weapons = new List<WeaponObject>();
+    WeaponObject _currentWeapon;
+    int _weaponCount = 0;
+
 
     public float Speed => rb.linearVelocity.magnitude;
     public float Throttle { get; private set; }
@@ -51,6 +60,7 @@ public class PlaneController : MonoBehaviour
     {
         steerAction.action.Enable();
         throttleAction.action.Enable();
+        shootAction.action.Enable();
         gm.RegisterPlayer(this);
     }
 
@@ -58,6 +68,7 @@ public class PlaneController : MonoBehaviour
     {
         steerAction.action.Disable();
         throttleAction.action.Disable();
+        shootAction.action.Disable();
         gm.UnregisterPlayer(this);
     }
 
@@ -68,6 +79,16 @@ public class PlaneController : MonoBehaviour
 
         if (plane != null)
             SetPlane(plane);
+
+        // ##### TEMP #####
+        foreach (WeaponObject weapon in testingWeapons)
+        {
+            AddWeapon(weapon);
+            SetWeapon(weapon, testingWeaponPlacement);
+        }
+
+        if (_weaponCount > 0)
+            _currentWeapon = _weapons[0];
     }
 
     private void Update()
@@ -113,12 +134,24 @@ public class PlaneController : MonoBehaviour
         _turnSensitivity = plane.turnSensitivity;
         _steeringCurve = plane.steeringCurve;
 
-        _mesh = plane.mesh;
+        _mesh = plane.plane.gameObject;
         _rollCurve = plane.rollCurve;
         _maxRollAngle = plane.maxRollAngle;
         _rollSensitivity = plane.rollSensitivity;
 
         _currentMesh = Instantiate(_mesh, transform.position, transform.rotation, meshParent);
+    }
+
+    void SetWeapon(WeaponObject weapon, WeaponPlacement[] pos)
+    {
+        weapon.SetWeapon(pos);
+    }
+
+    void AddWeapon(WeaponObject weapon)
+    {
+        Debug.Log(weapon);
+        _weapons.Add(weapon);
+        _weaponCount++;
     }
 
     void UpdateInput()
@@ -127,6 +160,12 @@ public class PlaneController : MonoBehaviour
         float throttleInput = throttleAction.action.ReadValue<float>();
 
         Throttle = Mathf.Clamp(Throttle + throttleInput * Time.deltaTime, 0.15f, 1f);
+
+        if (shootAction.action.ReadValue<float>() > 0)
+        {
+            _currentWeapon?.Shoot();
+        }
+            
     }
 
     // Converts world space velocity to local

@@ -7,10 +7,10 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a9abaa672d4b6d47af8b8dcdaa91acb, type: 3}
-  m_Name: Plane
+  m_Name: TestPlane
   m_EditorClassIdentifier: Assembly-CSharp::PlaneObject
   maxThrust: 25
   turnSpeed: 90
@@ -49,7 +49,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  mesh: {fileID: 7725952325203260194, guid: e9bc121b3d586044eadf6e2c582c1928, type: 3}
+  plane: {fileID: 3375184571825842823, guid: e9bc121b3d586044eadf6e2c582c1928, type: 3}
   rollCurve:
     serializedVersion: 2
     m_Curve:
@@ -76,3 +76,4 @@ MonoBehaviour:
     m_RotationOrder: 4
   maxRollAngle: 60
   rollSensitivity: 0.12
+  weaponPositions: []

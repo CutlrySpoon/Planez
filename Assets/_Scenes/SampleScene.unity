@@ -2719,8 +2719,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlaneController
   plane: {fileID: 11400000, guid: afccdfc64b09ca84abb77089e19b1154, type: 2}
   meshParent: {fileID: 1874499266}
+  testingWeapons:
+  - {fileID: 11400000, guid: f31c07286f994c4429b8f063b12a2ece, type: 2}
   steerAction: {fileID: 5959610315374122775, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   throttleAction: {fileID: -8150800877516384652, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  shootAction: {fileID: 4765724181004881591, guid: 052faaac586de48259a63d0c4782560b, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
