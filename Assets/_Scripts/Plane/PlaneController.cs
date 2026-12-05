@@ -13,8 +13,11 @@ public class PlaneController : MonoBehaviour
     [Header("Plane")]
     [SerializeField] PlaneObject plane;
     [SerializeField] Transform meshParent;
-    [SerializeField] WeaponObject[] testingWeapons;
-    [SerializeField] WeaponPlacement[] testingWeaponPlacement;
+    [Space(5)]
+
+    [Header("Weapons")]
+    [SerializeField] WeaponController weapons;
+    [SerializeField] LoadoutEntry[] testingLoadout;
 
     [Header("Input")]
     [SerializeField] InputActionReference steerAction;
@@ -46,11 +49,6 @@ public class PlaneController : MonoBehaviour
     float _currentRoll;
     float _rollVelocity;
 
-    // Weapon
-    List <WeaponObject> _weapons = new List<WeaponObject>();
-    WeaponObject _currentWeapon;
-    int _weaponCount = 0;
-
 
     public float Speed => rb.linearVelocity.magnitude;
     public float Throttle { get; private set; }
@@ -81,14 +79,11 @@ public class PlaneController : MonoBehaviour
             SetPlane(plane);
 
         // ##### TEMP #####
-        foreach (WeaponObject weapon in testingWeapons)
+        if (plane != null)
         {
-            AddWeapon(weapon);
-            SetWeapon(weapon, testingWeaponPlacement);
+            SetPlane(plane);
+            weapons.Setup(testingLoadout, _currentMesh.GetComponent<PlanePrefab>().GetWeaponPos());
         }
-
-        if (_weaponCount > 0)
-            _currentWeapon = _weapons[0];
     }
 
     private void Update()
@@ -142,18 +137,6 @@ public class PlaneController : MonoBehaviour
         _currentMesh = Instantiate(_mesh, transform.position, transform.rotation, meshParent);
     }
 
-    void SetWeapon(WeaponObject weapon, WeaponPlacement[] pos)
-    {
-        weapon.SetWeapon(pos);
-    }
-
-    void AddWeapon(WeaponObject weapon)
-    {
-        Debug.Log(weapon);
-        _weapons.Add(weapon);
-        _weaponCount++;
-    }
-
     void UpdateInput()
     {
         _steerInput = steerAction.action.ReadValue<float>();
@@ -161,11 +144,9 @@ public class PlaneController : MonoBehaviour
 
         Throttle = Mathf.Clamp(Throttle + throttleInput * Time.deltaTime, 0.15f, 1f);
 
-        if (shootAction.action.ReadValue<float>() > 0)
-        {
-            _currentWeapon?.Shoot();
-        }
-            
+        if (shootAction.action.IsPressed())
+            weapons.Fire(shootAction.action.WasPressedThisFrame());
+
     }
 
     // Converts world space velocity to local

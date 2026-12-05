@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f4edee7cb3efc24aa44c8d944cd1622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPosition
-  position: 3
+  placement: 3
 --- !u!1 &2599512254664768295
 GameObject:
   m_ObjectHideFlags: 0
@@ -89,7 +89,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f4edee7cb3efc24aa44c8d944cd1622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPosition
-  position: 2
+  placement: 2
 --- !u!1 &3982150381243535570
 GameObject:
   m_ObjectHideFlags: 0
@@ -314,7 +314,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f4edee7cb3efc24aa44c8d944cd1622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPosition
-  position: 0
+  placement: 0
 --- !u!1 &6119486427820799917
 GameObject:
   m_ObjectHideFlags: 0
@@ -359,7 +359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f4edee7cb3efc24aa44c8d944cd1622, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPosition
-  position: 1
+  placement: 1
 --- !u!1 &6736153981224300151
 GameObject:
   m_ObjectHideFlags: 0

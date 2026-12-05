@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 // Scriptable object for unique planes
 
@@ -9,6 +8,7 @@ using System.Collections.Generic;
 public class PlaneObject : ScriptableObject
 {
     [Header("Plane Settings")]
+    public int maxHealth; // Max health of the plane
     public float maxThrust; // Speed multiplier at full throttle
     public float turnSpeed; // Max turn rate
     public float turnGrip; // Strength of cancelling slide
