@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using System.Collections.Generic;
 using static GameManager;
 
 // Plane flying physics controller
@@ -19,10 +17,33 @@ public class PlaneController : MonoBehaviour
     [SerializeField] WeaponController weapons;
     [SerializeField] LoadoutEntry[] testingLoadout;
 
-    [Header("Input")]
-    [SerializeField] InputActionReference steerAction;
-    [SerializeField] InputActionReference throttleAction;
-    [SerializeField] InputActionReference shootAction;
+
+    // Input
+    const float MinThrottle = 0.15f;
+    float _throttle = MinThrottle;
+    float _steer;
+
+    public float Throttle
+    {
+        get => _throttle;
+        set => _throttle = Mathf.Clamp(value, MinThrottle, 1f);
+    }
+
+    public float Steer
+    {
+        get => _steer;
+        set => _steer = Mathf.Clamp(value, -1f, 1f);
+    }
+
+    public void Fire(bool pressedThisFrame)
+    {
+        if (weapons != null)
+            weapons.Fire(pressedThisFrame);
+    }
+
+
+    public float Speed => rb.linearVelocity.magnitude;
+
 
     // Get plane settings from object
     GameObject _mesh;
@@ -42,7 +63,6 @@ public class PlaneController : MonoBehaviour
 
     Vector3 _localVelocity;
 
-    float _steerInput;
     float _localYaw;
 
     float _steeringPower;
@@ -50,23 +70,13 @@ public class PlaneController : MonoBehaviour
     float _rollVelocity;
 
 
-    public float Speed => rb.linearVelocity.magnitude;
-    public float Throttle { get; private set; }
-
-
     private void OnEnable()
     {
-        steerAction.action.Enable();
-        throttleAction.action.Enable();
-        shootAction.action.Enable();
         gm.RegisterPlayer(this);
     }
 
     private void OnDisable()
     {
-        steerAction.action.Disable();
-        throttleAction.action.Disable();
-        shootAction.action.Disable();
         gm.UnregisterPlayer(this);
     }
 
@@ -74,9 +84,6 @@ public class PlaneController : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-
-        if (plane != null)
-            SetPlane(plane);
 
         // ##### TEMP #####
         if (plane != null)
@@ -88,10 +95,6 @@ public class PlaneController : MonoBehaviour
 
     private void Update()
     {
-        if (plane == null) return;
-
-        UpdateInput();
-
         // ##### TEMP #####
         // To check top speed
         //Debug.Log(rb.linearVelocity.magnitude.ToString("F0"));
@@ -137,18 +140,6 @@ public class PlaneController : MonoBehaviour
         _currentMesh = Instantiate(_mesh, transform.position, transform.rotation, meshParent);
     }
 
-    void UpdateInput()
-    {
-        _steerInput = steerAction.action.ReadValue<float>();
-        float throttleInput = throttleAction.action.ReadValue<float>();
-
-        Throttle = Mathf.Clamp(Throttle + throttleInput * Time.deltaTime, 0.15f, 1f);
-
-        if (shootAction.action.IsPressed())
-            weapons.Fire(shootAction.action.WasPressedThisFrame());
-
-    }
-
     // Converts world space velocity to local
     void UpdateLocalState()
     {
@@ -176,7 +167,7 @@ public class PlaneController : MonoBehaviour
         _steeringPower = steeringPower;
 
         // Set the target rotation based on input and settings with a min value
-        float targetYaw = _steerInput * _turnSpeed * steeringPower;
+        float targetYaw = _steer * _turnSpeed * steeringPower;
         float authority = Mathf.Max(steeringPower, 0.2f);
         float newYaw = Mathf.MoveTowards(_localYaw, targetYaw, _turnSensitivity * authority * time);
 
