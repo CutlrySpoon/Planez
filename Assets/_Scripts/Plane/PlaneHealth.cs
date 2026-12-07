@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // Plane health management script
@@ -8,25 +9,29 @@ public class PlaneHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] PlaneObject plane;
 
-    [SerializeField] float testhealth;
+    [SerializeField] float testHealth;
 
-    float _health;
+    public float Health { get; private set; }
+
+    public event Action<float> OnDamaged;
 
     // Set health
     private void Start()
     {
         if (plane != null)
-            _health = plane.maxHealth;
+            Health = plane.maxHealth;
 
         else
-            _health = testhealth;
+            Health = testHealth;
     }
 
     // public function for damage
     public void TakeDamage(float damage)
     {
-        _health -= damage;
-        if (_health <= 0)
+        Health -= damage;
+        OnDamaged?.Invoke(damage);
+
+        if (Health <= 0)
         {
             Die();
         }
@@ -35,7 +40,7 @@ public class PlaneHealth : MonoBehaviour, IDamageable
     // Death function
     void Die()
     {
-        Debug.Log("Plane destroyed!");
-        _health = testhealth;
+        Debug.Log($" { this.gameObject.name } destroyed!");
+        Health = testHealth;
     }
 }

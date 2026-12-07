@@ -1283,8 +1283,8 @@ GameObject:
   - component: {fileID: 858651973}
   - component: {fileID: 858651978}
   - component: {fileID: 858651977}
-  - component: {fileID: 858651974}
   - component: {fileID: 858651976}
+  - component: {fileID: 858651974}
   - component: {fileID: 858651975}
   - component: {fileID: 858651979}
   m_Layer: 11
@@ -1324,7 +1324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneHealth
   plane: {fileID: 0}
-  testhealth: 100
+  testHealth: 100
 --- !u!65 &858651975
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1373,7 +1373,9 @@ MonoBehaviour:
   plane: {fileID: 11400000, guid: afccdfc64b09ca84abb77089e19b1154, type: 2}
   meshParent: {fileID: 656246661}
   weapons: {fileID: 858651976}
-  testingLoadout: []
+  testingLoadout:
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 3
 --- !u!114 &858651978
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1386,10 +1388,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b0c4454b1a55af4c8f113beb4e28159, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  maxTurnAngle: 30
+  reactionTime: 0.2
+  reactionSize: 2
+  shootingRange: 120
   patrolRadius: 500
   arriveDistance: 75
   patrolThrottle: 0.5
-  maxTurnAngle: 30
+  detectRange: 400
+  provokedRange: 1200
+  followDistance: 12
+  avoidDistance: 10
+  avoidWidth: 50
+  distanceGain: 0.5
+  throttleResponse: 0.1
+  maxLeadTime: 2
 --- !u!54 &858651979
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2937,9 +2950,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2119383939}
+  - component: {fileID: 2119383943}
   - component: {fileID: 2119383941}
   - component: {fileID: 2119383942}
-  - component: {fileID: 2119383943}
+  - component: {fileID: 2119383944}
+  - component: {fileID: 2119383945}
   - component: {fileID: 2119383940}
   m_Layer: 10
   m_Name: Player
@@ -3037,6 +3052,41 @@ MonoBehaviour:
   steerAction: {fileID: 5959610315374122775, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   throttleAction: {fileID: -8150800877516384652, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   shootAction: {fileID: 4765724181004881591, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+--- !u!114 &2119383944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119383938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8230f2523d9bce4ea30defe5fdfbbd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaneHealth
+  plane: {fileID: 0}
+  testHealth: 100
+--- !u!65 &2119383945
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2119383938}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 2, z: 2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

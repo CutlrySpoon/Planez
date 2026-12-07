@@ -41,8 +41,8 @@ public class PlaneController : MonoBehaviour
             weapons.Fire(pressedThisFrame);
     }
 
-
     public float Speed => rb.linearVelocity.magnitude;
+    public Vector3 Velocity => rb.linearVelocity;
 
 
     // Get plane settings from object

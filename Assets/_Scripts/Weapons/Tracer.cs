@@ -3,7 +3,7 @@ using UnityEngine;
 public class Tracer : MonoBehaviour
 {
     [SerializeField] TrailRenderer trail;
-    [SerializeField] float speed = 300f;
+    [SerializeField] float speed;
 
     Vector3 _target;
     bool _arrived;

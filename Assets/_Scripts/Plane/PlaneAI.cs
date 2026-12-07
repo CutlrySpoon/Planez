@@ -1,57 +1,119 @@
 using UnityEngine;
+using static GameManager;
 
 // Plane AI controller
 
 // By OS
 
 
-// TO DO: (States)
 public enum EnemyState
 {
     Patrolling,
-    Chasing,
-    Fleeing
+    Chasing
 }
 
 public enum EnemyType
 {
     Neutral,
-    Friendly,
     Hostile
 }
 
 public class PlaneAI : MonoBehaviour
 {
+    [Header("Settings")]
+    [SerializeField] float maxTurnAngle; // Max angle to turn at full steer input
+    [SerializeField] float reactionTime; // How long to wait before reacting to player plane in sights
+    [SerializeField] float reactionSize; // How large the sights are for the player plane to be considered in sights
+    [SerializeField] float shootingRange; // How large the sights are for the player plane to be considered in sights
+    [Space(10)]
+
     [Header("STATE Patrolling")]
     [SerializeField] float patrolRadius; // How far from spawn point to patrol
     [SerializeField] float arriveDistance; // How close to patrol point before picking a new one
     [SerializeField, Range (0.15f, 1f)] float patrolThrottle; // Speed to fly at while patrolling
-    [Space(10)]
+    [Space(5)]
 
-    [Header("Settings")]
-    [SerializeField] float maxTurnAngle; // Max angle to turn at full steer input
-
+    [Header("STATE Chasing")]
+    [SerializeField] float detectRange; // How far away to detect player planes
+    [SerializeField] float provokedRange; // How far away to detect player planes after being provoked
+    [SerializeField] float followDistance; // How close to get to player plane
+    [SerializeField] float avoidDistance; // How close to get to player plane before avoiding
+    [SerializeField] float avoidWidth; // How far to move away from player plane when avoiding
+    [SerializeField] float distanceGain; // How much to increase throttle based on distance
+    [SerializeField] float throttleResponse; // How fast the throttle reacts
+    [SerializeField] float maxLeadTime; // How far ahead to lead shots when aiming
 
     PlaneController _plane;
+    PlaneHealth _health;
+    EnemyState _state;
+    EnemyType _type;
 
     Vector3 _spawn;
     Vector3 _patrolPoint;
 
+    bool _provoked;
 
+    float _loseRange => _provoked ? provokedRange : detectRange * 1.5f;
+    float _elapsedReactionTime;
+
+
+    PlaneController _targetPlane;
+
+
+    // Set references
     private void Awake()
     {
         _plane = GetComponent<PlaneController>();
+        _health = GetComponent<PlaneHealth>();
     }
 
     // Set spawn location
     private void Start()
     {
         _spawn = transform.position;
+        PickPatrolPoint();
     }
 
+    // Subscribe to health events
+    private void OnEnable()
+    {
+        if (_health != null)
+            _health.OnDamaged += OnDamaged;
+    }
 
+    private void OnDisable()
+    {
+        if (_health != null)
+            _health.OnDamaged -= OnDamaged;
+    }
+
+    // Update based on state
     private void Update()
     {
+        switch (_state)
+        {
+            case EnemyState.Patrolling:
+
+                UpdatePatrolling();
+            break;
+
+            case EnemyState.Chasing:
+
+                UpdateChasing();
+            break;
+        }
+    }
+
+    // Update patrolling state
+    void UpdatePatrolling()
+    {
+        // Check for player plane in range
+        if (_type == EnemyType.Hostile && TryGetTarget() && FlatDistance(_targetPlane.transform.position) < detectRange)
+        {
+            ChangeState(EnemyState.Chasing);
+            return;
+        }
+
         // Pick a patrol point if none is set
         if (FlatDistance(_patrolPoint) < arriveDistance)
             PickPatrolPoint();
@@ -59,6 +121,65 @@ public class PlaneAI : MonoBehaviour
         // Steer towards patrol point
         _plane.Steer = SteerTowards(_patrolPoint);
         _plane.Throttle = patrolThrottle;
+    }
+
+    // Update chasing state
+    void UpdateChasing()
+    {
+        if (!TryGetTarget()) 
+        { 
+            ChangeState(EnemyState.Patrolling); return; 
+        }
+
+        Transform target = _targetPlane.transform;
+        float distance = FlatDistance(target.position);
+
+        // Lose target if too far away
+        if (distance > _loseRange)
+        {
+            ChangeState(EnemyState.Patrolling);
+            return;
+        }
+
+        Vector3 aim = GetChasePoint(target, distance);
+        _plane.Steer = SteerTowards(aim);
+
+        // Adjust throttle based on distance to target
+        UpdateChaseThrottle(distance);
+        // Shoot if in sights
+        UpdateShooting();
+    }
+
+    // Update shooting logic
+    void UpdateShooting()
+    {
+        // Check if player plane is in sights
+        bool inSights = Physics.SphereCast(transform.position, reactionSize, transform.forward, out RaycastHit hit, shootingRange, LayerMask.GetMask("Player"));
+
+        // If in sights, increment reaction time and fire if enough time has passed
+        if (inSights)
+        {
+            _elapsedReactionTime += Time.deltaTime;
+            if (_elapsedReactionTime >= reactionTime)
+            {
+                _plane.Fire(true);
+            }
+        }
+
+        else
+        {
+            _elapsedReactionTime = 0f;
+        }
+    }
+
+    // Change state and pick new patrol point if patrolling
+    public void ChangeState(EnemyState state)
+    {
+        if (_state == state) return;
+        _state = state;
+
+        if (state == EnemyState.Patrolling)
+            PickPatrolPoint();
     }
 
     // Get flat distance to point
@@ -86,5 +207,63 @@ public class PlaneAI : MonoBehaviour
 
         float angle = Vector3.SignedAngle(transform.forward, point, Vector3.up);
         return Mathf.Clamp(angle / maxTurnAngle, -1f, 1f);
+    }
+
+    // Check if a target plane is set, if not try to find one
+    bool TryGetTarget()
+    {
+        if (_targetPlane != null) return true;
+        if (gm.Player == null) return false;
+
+        _targetPlane = gm.Player.GetComponent<PlaneController>();
+        return _targetPlane != null;
+    }
+
+    // Return a point to chase based on target plane position and velocity, and avoid if too close
+    Vector3 GetChasePoint(Transform target, float distance)
+    {
+        // Lead the target based on its velocity and distance
+        float leadTime = Mathf.Min(distance / Mathf.Max(_plane.Speed, 1f), maxLeadTime);
+        Vector3 aim = target.position + _targetPlane.Velocity * leadTime;
+
+        // Avoid the target if too close
+        if (distance < avoidDistance)
+        {
+            Vector3 difference = target.position - transform.position;
+            difference.y = 0f;
+            Vector3 right = Vector3.Cross(Vector3.up, difference.normalized);
+
+            // Get which side of the target to avoid and how much to move away based on distance
+            // Measure the angle between the plane forward and the target
+            // If target is to the right, returns a positive value, if to the left, returns a negative value
+            // Flip the sign to move away from the target
+            float side = -Mathf.Sign(Vector3.SignedAngle(transform.forward, difference, Vector3.up));
+            float dist = 1f - distance / avoidDistance;
+
+            // Move away from the target based on its position and distance
+            aim += right * (side * avoidWidth * dist);
+        }
+
+        return aim;
+    }
+
+    // Adjust throttle based on distance to target plane
+    void UpdateChaseThrottle(float distance)
+    {
+        float targetThrottle = _targetPlane.Speed + (distance - followDistance) * distanceGain;
+        float speedError = targetThrottle - _plane.Speed;
+
+        // Adjust throttle based on speed error and response rate
+        _plane.Throttle += Mathf.Clamp(speedError * throttleResponse, -1f, 1f) * Time.deltaTime;
+    }
+
+    // Called when plane takes damage, sets type to hostile hunts target plane
+    void OnDamaged(float damage)
+    {
+        if (_type == EnemyType.Hostile) return;
+        
+        _type = EnemyType.Hostile;
+        _provoked = true;
+        ChangeState(EnemyState.Chasing);
     }
 }

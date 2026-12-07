@@ -197,4 +197,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tracer
   trail: {fileID: 5417980355731263847}
-  speed: 250
+  speed: 1000
