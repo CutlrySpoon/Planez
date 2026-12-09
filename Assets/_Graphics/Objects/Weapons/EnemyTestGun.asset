@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemyTestGun
   m_EditorClassIdentifier: Assembly-CSharp::GunObject
   damage: 10
-  fireRate: 20
+  fireRate: 10
   maxAmmo: 200
   automatic: 1
   tracer: {fileID: 4689765720936528554, guid: 2c7d699b8ba6cf34181aa6678255eea6, type: 3}

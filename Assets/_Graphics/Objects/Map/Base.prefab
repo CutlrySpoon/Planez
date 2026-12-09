@@ -34,7 +34,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &2097220315882573375
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -91,6 +91,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &4860822435752362899
 GameObject:
   m_ObjectHideFlags: 0
@@ -285,8 +286,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BaseController
   minSize: 1
   maxSize: 5
+  weightScaling: 20
   mesh: {fileID: 6429113570197074904}
   baseMapUI: {fileID: 6771236103305872367}
+  planes:
+  - {fileID: 7048838740867126182, guid: b1179edff06060b4baaf069e0b6b153f, type: 3}
 --- !u!114 &6771236103305872367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -302,5 +306,4 @@ MonoBehaviour:
   scaler: 10
   overrideScaling: 0
   spriteSize: 0
-  target: {fileID: 2097220315882573375}
   sprite: {fileID: 21300000, guid: 2627ca3445507c64b8d1c31bda3e256f, type: 3}

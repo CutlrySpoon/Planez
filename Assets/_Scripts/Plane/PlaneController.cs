@@ -72,12 +72,14 @@ public class PlaneController : MonoBehaviour
 
     private void OnEnable()
     {
-        gm.RegisterPlayer(this);
+        if (gm.Player == null)
+            gm.RegisterPlayer(this);
     }
 
     private void OnDisable()
     {
-        gm.UnregisterPlayer(this);
+        if (this == gm.Player)
+            gm.UnregisterPlayer(this);
     }
 
     // Assign references from local components

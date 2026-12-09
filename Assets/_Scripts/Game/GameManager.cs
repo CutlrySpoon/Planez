@@ -4,6 +4,8 @@ using UnityEngine;
 
 // By OS
 
+// Ensure script executes before others to remove race conditions
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 {
     private static GameManager instance;
@@ -25,10 +27,12 @@ public class GameManager : MonoBehaviour
 
 
     public GameObject Player { get; private set; }
+    public int BaseCount { get; private set; }
 
     public Color playerColour;
     public Color friendlyColour;
     public Color enemyColour;
+
 
 
     private void Awake()
@@ -48,4 +52,6 @@ public class GameManager : MonoBehaviour
     {
         if (Player == player) Player = null;
     }
+
+    public void IncrementBaseCount() => BaseCount++;
 }

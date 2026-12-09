@@ -41,6 +41,11 @@ public class TileController : MonoBehaviour
         _position = new Vector2(transform.position.x, transform.position.z);
     }
 
+    public void SetFaction(Faction faction) 
+    { 
+        Faction = faction; 
+    }
+
     // Change the tiles faction visuals
     void CheckFaction(Faction faction)
     {
@@ -63,7 +68,7 @@ public class TileController : MonoBehaviour
     void SetColour(Color colour)
     {
         tileMapUI.SetColour(colour);
-        if (_base != null) _base.SetFaction(colour);
+        if (_base != null) _base.SetFaction(_faction);
     }
 
     // Set the tiles size based on map manager settings
@@ -91,8 +96,8 @@ public class TileController : MonoBehaviour
 
         Vector3 offset = new Vector3(UnityEngine.Random.Range(-range, range), 0f, UnityEngine.Random.Range(-range, range));
         _base = Instantiate(basePrefab, transform.position + offset, Quaternion.identity, transform);
-        _base.SetBase();
-
+        _base.SetFaction(faction);
+        _base.SetBase(this);   
         Faction = faction;
     }
 

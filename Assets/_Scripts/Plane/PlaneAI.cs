@@ -1,5 +1,6 @@
 using UnityEngine;
 using static GameManager;
+using static ObjectFaction;
 
 // Plane AI controller
 
@@ -21,6 +22,7 @@ public enum EnemyType
 public class PlaneAI : MonoBehaviour
 {
     [Header("Settings")]
+    [SerializeField] int planeWeighting; // How much this plane counts towards the max plane count
     [SerializeField] float maxTurnAngle; // Max angle to turn at full steer input
     [SerializeField] float reactionTime; // How long to wait before reacting to player plane in sights
     [SerializeField] float reactionSize; // How large the sights are for the player plane to be considered in sights
@@ -45,8 +47,11 @@ public class PlaneAI : MonoBehaviour
 
     PlaneController _plane;
     PlaneHealth _health;
+    MapUI _mapUI;
     EnemyState _state;
     EnemyType _type;
+    Faction _faction;
+
 
     Vector3 _spawn;
     Vector3 _patrolPoint;
@@ -60,11 +65,15 @@ public class PlaneAI : MonoBehaviour
     PlaneController _targetPlane;
 
 
+    public int GetWeighting() => planeWeighting;
+
+
     // Set references
     private void Awake()
     {
         _plane = GetComponent<PlaneController>();
         _health = GetComponent<PlaneHealth>();
+        _mapUI = GetComponentInChildren<MapUI>();
     }
 
     // Set spawn location
@@ -87,6 +96,8 @@ public class PlaneAI : MonoBehaviour
             _health.OnDamaged -= OnDamaged;
     }
 
+    void OnDamaged(float damage) => Provoke();
+
     // Update based on state
     private void Update()
     {
@@ -102,6 +113,31 @@ public class PlaneAI : MonoBehaviour
                 UpdateChasing();
             break;
         }
+    }
+
+    // Update plane UI and behaviour on state
+    public void SetFaction(Faction faction)
+    {
+        _faction = faction;
+
+        if (_faction == Faction.Friendly)
+        {
+            _type = EnemyType.Neutral;
+            _mapUI.SetColour(gm.friendlyColour);
+        }
+        else if (_faction == Faction.Enemy)
+        {
+            _type = EnemyType.Hostile;
+            _mapUI.SetColour(gm.enemyColour);
+        }
+    }
+
+    // Make the plane hunt the player
+    public void Provoke()
+    {
+        _provoked = true;
+        ChangeState(EnemyState.Chasing);
+        SetFaction(Faction.Enemy);
     }
 
     // Update patrolling state
@@ -255,15 +291,5 @@ public class PlaneAI : MonoBehaviour
 
         // Adjust throttle based on speed error and response rate
         _plane.Throttle += Mathf.Clamp(speedError * throttleResponse, -1f, 1f) * Time.deltaTime;
-    }
-
-    // Called when plane takes damage, sets type to hostile hunts target plane
-    void OnDamaged(float damage)
-    {
-        if (_type == EnemyType.Hostile) return;
-        
-        _type = EnemyType.Hostile;
-        _provoked = true;
-        ChangeState(EnemyState.Chasing);
     }
 }
