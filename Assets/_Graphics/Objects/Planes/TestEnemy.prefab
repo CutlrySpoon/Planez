@@ -207,6 +207,9 @@ MonoBehaviour:
   distanceGain: 0.5
   throttleResponse: 0.1
   maxLeadTime: 2
+  fleeRange: 75
+  weaveForce: 35
+  weaveFrequency: 3
 --- !u!114 &515869471673141957
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,6 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneHealth
   plane: {fileID: 0}
+  isPlayerPlane: 0
   testHealth: 100
 --- !u!65 &2804660554648850673
 BoxCollider:

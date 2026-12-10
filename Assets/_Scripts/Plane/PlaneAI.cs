@@ -10,7 +10,8 @@ using static ObjectFaction;
 public enum EnemyState
 {
     Patrolling,
-    Chasing
+    Chasing,
+    Fleeing
 }
 
 public enum EnemyType
@@ -44,6 +45,12 @@ public class PlaneAI : MonoBehaviour
     [SerializeField] float distanceGain; // How much to increase throttle based on distance
     [SerializeField] float throttleResponse; // How fast the throttle reacts
     [SerializeField] float maxLeadTime; // How far ahead to lead shots when aiming
+    [Space(5)]
+
+    [Header("STATE Fleeing")]
+    [SerializeField] float fleeRange; // How close the player needs to be to start fleeing
+    [SerializeField] float weaveForce; // How much to weave
+    [SerializeField] float weaveFrequency; // How oftent to weave
 
     PlaneController _plane;
     PlaneHealth _health;
@@ -112,6 +119,11 @@ public class PlaneAI : MonoBehaviour
 
                 UpdateChasing();
             break;
+
+            case EnemyState.Fleeing:
+
+                UpdateFleeing();
+            break;
         }
     }
 
@@ -136,8 +148,21 @@ public class PlaneAI : MonoBehaviour
     public void Provoke()
     {
         _provoked = true;
-        ChangeState(EnemyState.Chasing);
+
+        if (_state != EnemyState.Fleeing) 
+            ChangeState(EnemyState.Chasing);
+
         SetFaction(Faction.Enemy);
+    }
+
+    // Adjust throttle based on distance to target plane
+    void UpdateChaseThrottle(float distance)
+    {
+        float targetThrottle = _targetPlane.Speed + (distance - followDistance) * distanceGain;
+        float speedError = targetThrottle - _plane.Speed;
+
+        // Adjust throttle based on speed error and response rate
+        _plane.Throttle += Mathf.Clamp(speedError * throttleResponse, -1f, 1f) * Time.deltaTime;
     }
 
     // Update patrolling state
@@ -177,6 +202,13 @@ public class PlaneAI : MonoBehaviour
             return;
         }
 
+        // Flee from target if in danger (target behind plane)
+        if (distance < fleeRange && PosDifference(target) > 0.7f)
+        {
+            ChangeState(EnemyState.Fleeing);
+            return;
+        }
+
         Vector3 aim = GetChasePoint(target, distance);
         _plane.Steer = SteerTowards(aim);
 
@@ -184,6 +216,24 @@ public class PlaneAI : MonoBehaviour
         UpdateChaseThrottle(distance);
         // Shoot if in sights
         UpdateShooting();
+    }
+
+    // Fleeing state where plane tries to evade the target that is now behind
+    void UpdateFleeing()
+    {
+        if (!TryGetTarget()) { ChangeState(EnemyState.Patrolling); return; }
+
+        Transform target = _targetPlane.transform;
+
+        // Aim at a point behind the player and weave while going there
+        Vector3 aim = target.position - target.forward * followDistance;
+        aim += target.right * Mathf.Sin(Time.time * weaveFrequency) * weaveForce;
+
+        _plane.Steer = SteerTowards(aim);
+        _plane.Throttle = 0.8f;
+
+        if (PosDifference(target) < 0f)
+            ChangeState(EnemyState.Chasing);
     }
 
     // Update shooting logic
@@ -283,13 +333,14 @@ public class PlaneAI : MonoBehaviour
         return aim;
     }
 
-    // Adjust throttle based on distance to target plane
-    void UpdateChaseThrottle(float distance)
+    // Returns the position of the plane in reference to the target
+    // 1: directly in front of the target
+    // 0: level with its wings
+    // -1: directly behind
+    float PosDifference(Transform target)
     {
-        float targetThrottle = _targetPlane.Speed + (distance - followDistance) * distanceGain;
-        float speedError = targetThrottle - _plane.Speed;
-
-        // Adjust throttle based on speed error and response rate
-        _plane.Throttle += Mathf.Clamp(speedError * throttleResponse, -1f, 1f) * Time.deltaTime;
+        Vector3 toMe = transform.position - target.position;
+        toMe.y = 0f;
+        return Vector3.Dot(target.forward, toMe.normalized);
     }
 }
