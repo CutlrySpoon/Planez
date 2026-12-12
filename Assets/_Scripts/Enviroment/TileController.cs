@@ -21,11 +21,11 @@ public class TileController : MonoBehaviour
         {
             if (_faction == value) return;
             _faction = value;
-            OnFactionChanged?.Invoke(_faction);
+            OnFactionChanged?.Invoke(this);
         }
     }
 
-    public event Action<Faction> OnFactionChanged;
+    public event Action<TileController> OnFactionChanged;
 
     Faction _faction;
     Vector2 _position;
@@ -47,19 +47,19 @@ public class TileController : MonoBehaviour
     }
 
     // Change the tiles faction visuals
-    void CheckFaction(Faction faction)
+    void CheckFaction(TileController tile)
     {
         if (_base == null) return;
 
-        if (faction == Faction.Player)
+        if (_faction == Faction.Player)
         {
             SetColour(gm.playerColour);
         }
-        else if (faction == Faction.Friendly)
+        else if (_faction == Faction.Friendly)
         {
             SetColour(gm.friendlyColour);
         }
-        else if (faction == Faction.Enemy)
+        else if (_faction == Faction.Enemy)
         {
             SetColour(gm.enemyColour);
         }

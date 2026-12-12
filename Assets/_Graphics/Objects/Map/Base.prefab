@@ -303,7 +303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 778e6871bff8f094191fd9d45a7be8e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapUI
-  scaler: 10
+  scaler: 15
   overrideScaling: 0
   spriteSize: 0
   sprite: {fileID: 21300000, guid: 2627ca3445507c64b8d1c31bda3e256f, type: 3}

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a9abaa672d4b6d47af8b8dcdaa91acb, type: 3}
   m_Name: TestPlane
   m_EditorClassIdentifier: Assembly-CSharp::PlaneObject
+  maxHealth: 100
   maxThrust: 25
   turnSpeed: 90
   turnGrip: 4
@@ -76,4 +77,3 @@ MonoBehaviour:
     m_RotationOrder: 4
   maxRollAngle: 60
   rollSensitivity: 0.12
-  weaponPositions: []

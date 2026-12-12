@@ -11,13 +11,17 @@ public class PlayerPlaneInput : MonoBehaviour
     [SerializeField] InputActionReference steerAction;
     [SerializeField] InputActionReference throttleAction;
     [SerializeField] InputActionReference shootAction;
+    [SerializeField] InputActionReference switchAction;
+    [SerializeField] InputActionReference resupplyAction;
 
 
     PlaneController _plane;
+    WeaponController _weapon;
 
     private void Awake()
     {
         _plane = GetComponent<PlaneController>();
+        _weapon = GetComponent<WeaponController>();
     }
 
     private void OnEnable()
@@ -25,6 +29,7 @@ public class PlayerPlaneInput : MonoBehaviour
         steerAction.action.Enable();
         throttleAction.action.Enable();
         shootAction.action.Enable();
+        switchAction.action.Enable();
     }
 
     private void OnDisable()
@@ -32,6 +37,7 @@ public class PlayerPlaneInput : MonoBehaviour
         steerAction.action.Disable();
         throttleAction.action.Disable();
         shootAction.action.Disable();
+        switchAction.action.Disable();
     }
 
     // Set input values to plane controller
@@ -44,5 +50,11 @@ public class PlayerPlaneInput : MonoBehaviour
 
         if (shootAction.action.IsPressed())
             _plane.Fire(shootAction.action.WasPressedThisFrame());
+
+        if (switchAction.action.WasPressedThisFrame())
+            _weapon.SelectNext();
+
+        if (resupplyAction.action.WasPressedThisFrame())
+            _plane.Resupply();
     }
 }

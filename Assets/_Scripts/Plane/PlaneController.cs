@@ -1,5 +1,6 @@
 using UnityEngine;
 using static GameManager;
+using static MapManager;
 
 // Plane flying physics controller
 
@@ -23,51 +24,30 @@ public class PlaneController : MonoBehaviour
     float _throttle = MinThrottle;
     float _steer;
 
-    public float Throttle
-    {
-        get => _throttle;
-        set => _throttle = Mathf.Clamp(value, MinThrottle, 1f);
-    }
-
-    public float Steer
-    {
-        get => _steer;
-        set => _steer = Mathf.Clamp(value, -1f, 1f);
-    }
-
-    public void Fire(bool pressedThisFrame)
-    {
-        if (weapons != null)
-            weapons.Fire(pressedThisFrame);
-    }
 
     public float Speed => rb.linearVelocity.magnitude;
     public Vector3 Velocity => rb.linearVelocity;
 
 
-    // Get plane settings from object
+    GameObject _currentMesh;
     GameObject _mesh;
+    Rigidbody rb;
+    AnimationCurve _steeringCurve;
+    AnimationCurve _rollCurve;
+    Vector3 _localVelocity;
     float _maxThrust;
     float _turnSpeed; 
     float _turnGrip;
     float _turnSensitivity;
     float _maxRollAngle;
     float _rollSensitivity;
-    AnimationCurve _steeringCurve;
-    AnimationCurve _rollCurve;
-
-    GameObject _currentMesh;
-
-    // Private var
-    Rigidbody rb;
-
-    Vector3 _localVelocity;
-
     float _localYaw;
-
     float _steeringPower;
     float _currentRoll;
     float _rollVelocity;
+
+
+    public PlaneObject GetPlaneObject() { return plane; }
 
 
     private void OnEnable()
@@ -121,6 +101,7 @@ public class PlaneController : MonoBehaviour
         UpdateGrip();
     }
 
+    // Set local data based on plane object 
     void SetPlane(PlaneObject planeObject)
     {
         if (_currentMesh != null)
@@ -200,5 +181,35 @@ public class PlaneController : MonoBehaviour
 
         _currentRoll = Mathf.SmoothDampAngle(_currentRoll, targetRoll, ref _rollVelocity, _rollSensitivity);
         meshParent.localRotation = Quaternion.Euler(0f, 0f, _currentRoll);
+    }
+
+
+    public float Throttle
+    {
+        get => _throttle;
+        set => _throttle = Mathf.Clamp(value, MinThrottle, 1f);
+    }
+
+    public float Steer
+    {
+        get => _steer;
+        set => _steer = Mathf.Clamp(value, -1f, 1f);
+    }
+
+    public void Fire(bool pressedThisFrame)
+    {
+        if (weapons != null)
+            weapons.Fire(pressedThisFrame);
+    }
+
+    // Reset ammo and health
+    public void Resupply()
+    {
+        if (mm.CurrentTile.Faction != ObjectFaction.Faction.Player) return;
+
+        PlaneHealth health = GetComponent<PlaneHealth>();
+        health.SetHealth();
+
+        weapons.Resupply();
     }
 }

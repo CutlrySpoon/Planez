@@ -7,6 +7,7 @@ using UnityEngine;
 public abstract class WeaponObject : ScriptableObject
 {
     [Header("Weapon Settings")]
+    public string weaponName;
     public float damage;
     public float fireRate;      // shots per second
     public int maxAmmo;

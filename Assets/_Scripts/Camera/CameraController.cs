@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static MapManager;
@@ -26,6 +25,13 @@ public class CameraController : MonoBehaviour
 
     Vector3 _followVelocity;
     float _currentFollowSmooth;
+
+
+    public int GetMinZoom() {  return minZoom; }
+    public int GetMaxZoom() {  return maxZoom; }
+
+    public Camera GetCamera() { return cam; }
+
 
     // Subscribe to input
     private void OnEnable()

@@ -37,4 +37,10 @@ public class WeaponInstance
         Ammo--;
         return true;
     }
+
+    // Set ammo back to max
+    public void SetAmmo()
+    {
+        Ammo = Data.maxAmmo;
+    }
 }

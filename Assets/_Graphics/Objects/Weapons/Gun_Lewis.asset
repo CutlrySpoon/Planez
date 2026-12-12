@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fd24f4b083c264d48bd297b1acd9ecd3, type: 3}
-  m_Name: EnemyTestGun
+  m_Name: Gun_Lewis
   m_EditorClassIdentifier: Assembly-CSharp::GunObject
+  weaponName: M1917 .303
   damage: 10
   fireRate: 10
-  maxAmmo: 200
+  maxAmmo: 97
   automatic: 1
   tracer: {fileID: 4689765720936528554, guid: 2c7d699b8ba6cf34181aa6678255eea6, type: 3}
   range: 500
   hitMask:
     serializedVersion: 2
-    m_Bits: 1024
+    m_Bits: 2048

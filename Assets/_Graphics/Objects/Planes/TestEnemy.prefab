@@ -201,7 +201,7 @@ MonoBehaviour:
   patrolThrottle: 0.5
   detectRange: 400
   provokedRange: 1200
-  followDistance: 15
+  followDistance: 12
   avoidDistance: 10
   avoidWidth: 50
   distanceGain: 0.5
@@ -252,9 +252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8230f2523d9bce4ea30defe5fdfbbd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneHealth
-  plane: {fileID: 0}
   isPlayerPlane: 0
-  testHealth: 100
 --- !u!65 &2804660554648850673
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -1,5 +1,9 @@
-using UnityEngine;
+using System;
+using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
+using static GameManager;
+using static MapManager;
 
 // Manager for UI in the game scene
 
@@ -9,30 +13,178 @@ public class GameUIManager : MonoBehaviour
 {
     [Header("Settings")]
     [SerializeField] float speedScale;
+    [Space(5)]
+
+    [SerializeField] float aimMinDistance;
+    [SerializeField] float aimMaxDistance;
+    [Space(10)]
 
     [Header("References")]
     [SerializeField] TextMeshProUGUI speedKnotsText;
     [SerializeField] TextMeshProUGUI speedMachText;
     [SerializeField] TextMeshProUGUI throttleText;
+    [SerializeField] TextMeshProUGUI healthText;
+    [SerializeField] TextMeshProUGUI xPosText;
+    [SerializeField] TextMeshProUGUI yPosText;
+    [SerializeField] TextMeshProUGUI locationText;
+    [Space(5)]
+
+    [SerializeField] RectTransform weaponContent;
+    [SerializeField] RectTransform selectionObject;
+    [SerializeField] RectTransform reticle;
+    [Space(5)]
+
+    [SerializeField] WeaponListItem itemPrefab;
+    [SerializeField] CameraController cam;
+
 
     PlaneController _plane;
+    PlaneObject _planeObject;
+    PlaneHealth _health;
+    WeaponController _controller;
+    TileController _currentTile;
+
+    Camera _cam;
+
+    readonly List<WeaponListItem> _items = new List<WeaponListItem>();
+
+    // Register events
+    private void OnEnable()
+    {
+        mm.OnTileChanged += HandleTileChange;
+    }
+
+    // Deregister events
+    private void OnDestroy()
+    {
+        if (_currentTile != null)
+            mm.OnTileChanged -= HandleTileChange;
+
+        _controller.OnLoadoutChanged -= RebuildLoadout;
+        _controller.OnSelectionChanged -= HighlightSelected;
+    }
+
+    private void Awake()
+    {
+        selectionObject.gameObject.SetActive(false);
+    }
+
+    private void Start()
+    {
+        if (mm.CurrentTile != null) HandleTileChange(mm.CurrentTile);
+    }
 
 
     // Update UI
     private void Update()
     {
+        // Set references
         if (_plane == null)
         {
-            GameObject player = GameManager.gm.Player;
+            GameObject player = gm.Player;
             if (player == null) return;
             _plane = player.GetComponent<PlaneController>();
+            _health = player.GetComponent<PlaneHealth>();
+            _planeObject = _plane.GetPlaneObject();
         }
 
+        // Update variables
         float speed = _plane.Speed * speedScale;
+        float health = _health.Health / _planeObject.maxHealth * 100;
 
+        // Update UI Text
         speedKnotsText.text = $"KT: {Mathf.RoundToInt(SpeedUnits.ToKnots(speed))}";
         speedMachText.text = $"MA: {SpeedUnits.ToMach(speed):F2}";
         throttleText.text = $"{_plane.Throttle * 100:F0} %";
+        healthText.text = $"{health:F0} %";
+        xPosText.text = $"xPos: {_plane.transform.position.x:F0}°";
+        yPosText.text = $"yPos: {_plane.transform.position.z:F0}°";
+
+        if (_controller != null) return;
+        _controller = _plane.GetComponent<WeaponController>();
+        if (_controller == null) return;
+
+        // Update weapon UI
+        _controller.OnLoadoutChanged += RebuildLoadout;
+        _controller.OnSelectionChanged += HighlightSelected;
+        RebuildLoadout();
+    }
+
+    // Update reticle
+    private void LateUpdate()
+    {
+        if (_cam == null)
+            _cam = cam.GetCamera();
+
+        // Get and set reticle point
+        float camHeight = cam.transform.position.y - _plane.transform.position.y;
+        float time = Mathf.InverseLerp(cam.GetMinZoom(), cam.GetMaxZoom(), camHeight);
+        float aimDistance = Mathf.Lerp(aimMinDistance, aimMaxDistance, time);
+
+        Vector3 forward = _plane.transform.forward;
+        forward.y = 0f;
+        forward.Normalize();
+
+        Vector3 worldPoint = _plane.transform.position + forward * aimDistance;
+        Vector3 screenPoint = _cam.WorldToScreenPoint(worldPoint);
+
+        reticle.position = screenPoint;
+    }
+
+    // Update UI based on players current tile position
+    void HandleTileChange(TileController tile)
+    {
+        if (_currentTile != null)
+            _currentTile.OnFactionChanged -= UpdateFactionUI;
+
+        _currentTile = tile;
+        _currentTile.OnFactionChanged += UpdateFactionUI;
+
+        UpdateFactionUI(_currentTile);
+    }
+
+    // Update UI to display current players tile position
+    void UpdateFactionUI(TileController tile)
+    {
+        if (tile.Faction == ObjectFaction.Faction.Player)
+            locationText.text = $"TERRITORY: {tile.Faction}\nResupply? Press: X";
+        else
+            locationText.text = $"TERRITORY: {tile.Faction}";
+    }
+
+    // Display weapon UI
+    void RebuildLoadout()
+    {
+        foreach (WeaponListItem item in _items)
+        {
+            Destroy(item.gameObject);
+        }
+            
+        _items.Clear();
+
+        foreach (WeaponInstance weapon in _controller.Weapons)
+        {
+            WeaponListItem item = Instantiate(itemPrefab, weaponContent);
+            item.Setup(weapon);
+            _items.Add(item);
+        }
+
+        HighlightSelected(_controller.SelectedIndex);
+    }
+
+    // Move selection square to be over selected weapon
+    void HighlightSelected(int selected)
+    {
+        if (_items.Count == 0)
+        {
+            selectionObject.gameObject.SetActive(false);
+            return;
+        }
+
+        selectionObject.gameObject.SetActive(true);
+        Vector2 pos = selectionObject.anchoredPosition;
+        pos.y = selected * 75f;
+        selectionObject.anchoredPosition = -pos;
     }
 }
 

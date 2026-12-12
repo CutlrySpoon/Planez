@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Plane health management script
 
@@ -7,29 +8,36 @@ using UnityEngine;
 
 public class PlaneHealth : MonoBehaviour, IDamageable
 {
-    [SerializeField] PlaneObject plane;
     [SerializeField] bool isPlayerPlane = false;
 
-    [SerializeField] float testHealth;
+
+    PlaneController _plane;
 
     public float Health { get; private set; }
-
     public event Action<float> OnDamaged;
     public event Action OnDied;
 
     bool _isDead;
 
+    private void Awake()
+    {
+        _plane = GetComponent<PlaneController>();
+    }
+
     // Set health
     private void Start()
     {
-        if (plane != null)
-            Health = plane.maxHealth;
-
-        else
-            Health = testHealth;
+        SetHealth();
     }
 
-    // public function for damage
+    // Public function for setting health
+    public void SetHealth()
+    {
+        if (_plane != null)
+            Health = _plane.GetPlaneObject().maxHealth;
+    }
+
+    // Public function for damage
     public void TakeDamage(float damage)
     {
         if (_isDead) return;   // fast guns can land several hits in one frame
@@ -42,11 +50,11 @@ public class PlaneHealth : MonoBehaviour, IDamageable
     }
 
     // Death function
-
     void Die()
     {
         if (isPlayerPlane)
-            Health = testHealth;
+            SceneManager.LoadScene("GameScene");
+
         else
         {
             _isDead = true;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using static GameManager;
 using static ObjectFaction;
 
@@ -45,7 +46,11 @@ public class MapManager : MonoBehaviour
 
 
     public event Action<int> OnZoomChanged;
+    public event Action<TileController> OnTileChanged;
+
     readonly Dictionary<Vector2Int, TileController> _tiles = new();
+
+    public TileController CurrentTile { get; private set; }
 
     Vector2Int? _currentChunk;
     int _currentZoom;
@@ -70,6 +75,23 @@ public class MapManager : MonoBehaviour
         instance = this;
     }
 
+    private void Start()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    // Reset map on scene load
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        foreach (TileController tile in _tiles.Values)
+        {
+            if (tile != null)
+                Destroy(tile.gameObject);
+        }
+
+        _tiles.Clear();
+    }
+
     private void Update()
     {
         GameObject player = gm.Player;
@@ -86,6 +108,9 @@ public class MapManager : MonoBehaviour
 
         _currentChunk = chunk;
         GenerateChunks(chunk);
+
+        CurrentTile = _tiles[chunk];
+        OnTileChanged?.Invoke(CurrentTile);
     }
 
     // Convert Vector3 of the players position into Vector2Int based of the tile size
@@ -140,5 +165,12 @@ public class MapManager : MonoBehaviour
     private void HandleZoom(int currentZoom)
     {
         mapCam.orthographicSize = currentZoom * 50;
+    }
+
+    // Get the tile at any world position (null if that tile hasn't been generated)
+    public TileController GetTileAt(Vector3 worldPos)
+    {
+        _tiles.TryGetValue(WorldToChunk(worldPos), out TileController tile);
+        return tile;
     }
 }
