@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static GameManager;
 
 // Plane health management script
 
@@ -14,6 +15,7 @@ public class PlaneHealth : MonoBehaviour, IDamageable
     PlaneController _plane;
 
     public float Health { get; private set; }
+
     public event Action<float> OnDamaged;
     public event Action OnDied;
 
@@ -49,6 +51,15 @@ public class PlaneHealth : MonoBehaviour, IDamageable
             Die();
     }
 
+    public float GetFixCost()
+    {
+        PlaneObject plane = _plane.GetPlaneObject();
+        float healthAmount = plane.maxHealth - Health;
+        float cost = (plane.planeCost / plane.maxHealth) * healthAmount;
+
+        return cost;
+    }
+
     // Death function
     void Die()
     {
@@ -57,6 +68,7 @@ public class PlaneHealth : MonoBehaviour, IDamageable
 
         else
         {
+            gm.AddCredits(_plane.GetPlaneObject().planeCost / 10f);
             _isDead = true;
             OnDied?.Invoke();
             Destroy(gameObject);

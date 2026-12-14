@@ -25,13 +25,12 @@ public class PlaneController : MonoBehaviour
     float _steer;
 
 
-    public float Speed => rb.linearVelocity.magnitude;
-    public Vector3 Velocity => rb.linearVelocity;
-
+    public float Speed => _rb.linearVelocity.magnitude;
+    public Vector3 Velocity => _rb.linearVelocity;
 
     GameObject _currentMesh;
     GameObject _mesh;
-    Rigidbody rb;
+    Rigidbody _rb;
     AnimationCurve _steeringCurve;
     AnimationCurve _rollCurve;
     Vector3 _localVelocity;
@@ -49,6 +48,8 @@ public class PlaneController : MonoBehaviour
 
     public PlaneObject GetPlaneObject() { return plane; }
 
+    PlaneHealth _health;
+
 
     private void OnEnable()
     {
@@ -65,7 +66,8 @@ public class PlaneController : MonoBehaviour
     // Assign references from local components
     private void Start()
     {
-        rb = GetComponent<Rigidbody>();
+        _rb = GetComponent<Rigidbody>();
+        _health = GetComponent<PlaneHealth>();
 
         // ##### TEMP #####
         if (plane != null)
@@ -73,13 +75,6 @@ public class PlaneController : MonoBehaviour
             SetPlane(plane);
             weapons.Setup(testingLoadout, _currentMesh.GetComponent<PlanePrefab>().GetWeaponPos());
         }
-    }
-
-    private void Update()
-    {
-        // ##### TEMP #####
-        // To check top speed
-        //Debug.Log(rb.linearVelocity.magnitude.ToString("F0"));
     }
 
     private void LateUpdate()
@@ -126,19 +121,19 @@ public class PlaneController : MonoBehaviour
     // Converts world space velocity to local
     void UpdateLocalState()
     {
-        Quaternion invRotation = Quaternion.Inverse(rb.rotation);
+        Quaternion invRotation = Quaternion.Inverse(_rb.rotation);
 
         // Forward velocity relative to where the plane is pointing
-        _localVelocity = invRotation * rb.linearVelocity;
+        _localVelocity = invRotation * _rb.linearVelocity;
 
         // Sideways velocity drift
-        _localYaw = rb.angularVelocity.y * Mathf.Rad2Deg;
+        _localYaw = _rb.angularVelocity.y * Mathf.Rad2Deg;
     }
 
     // Pushes plane forward based on throttle input
     void UpdateThrust()
     {
-        rb.AddRelativeForce(Vector3.forward * (Throttle * _maxThrust));
+        _rb.AddRelativeForce(Vector3.forward * (Throttle * _maxThrust));
     }
 
     // Pushes plane angular velocity to induce turning 
@@ -155,14 +150,14 @@ public class PlaneController : MonoBehaviour
         float newYaw = Mathf.MoveTowards(_localYaw, targetYaw, _turnSensitivity * authority * time);
 
 
-        rb.angularVelocity = Vector3.up * (newYaw * Mathf.Deg2Rad);
+        _rb.angularVelocity = Vector3.up * (newYaw * Mathf.Deg2Rad);
     }
 
     // Pushes plane in opposite direction of angular velocity
     // This ensures the plane travels forward instead of drifting
     void UpdateGrip()
     {
-        rb.AddRelativeForce(Vector3.right * (-_localVelocity.x * _turnGrip), ForceMode.Acceleration);
+        _rb.AddRelativeForce(Vector3.right * (-_localVelocity.x * _turnGrip), ForceMode.Acceleration);
     }
 
     // Visually moves plane mesh to simulate roll
@@ -207,9 +202,22 @@ public class PlaneController : MonoBehaviour
     {
         if (mm.CurrentTile.Faction != ObjectFaction.Faction.Player) return;
 
-        PlaneHealth health = GetComponent<PlaneHealth>();
-        health.SetHealth();
+        if (gm.PlayerCredits < weapons.GetResuplyCost()) return;
 
+        gm.TakeCredits(weapons.GetResuplyCost());
         weapons.Resupply();
+    }
+
+    public void Fix()
+    {
+        if (mm.CurrentTile.Faction != ObjectFaction.Faction.Player) return;
+
+        float healthAmount = plane.maxHealth - _health.Health;
+        float cost = (plane.planeCost / plane.maxHealth) * healthAmount;
+
+        if (gm.PlayerCredits < cost) return;
+
+        gm.TakeCredits(cost);
+        _health.SetHealth();
     }
 }

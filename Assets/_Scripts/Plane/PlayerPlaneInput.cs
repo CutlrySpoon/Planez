@@ -13,6 +13,7 @@ public class PlayerPlaneInput : MonoBehaviour
     [SerializeField] InputActionReference shootAction;
     [SerializeField] InputActionReference switchAction;
     [SerializeField] InputActionReference resupplyAction;
+    [SerializeField] InputActionReference fixAction;
 
 
     PlaneController _plane;
@@ -56,5 +57,8 @@ public class PlayerPlaneInput : MonoBehaviour
 
         if (resupplyAction.action.WasPressedThisFrame())
             _plane.Resupply();
+
+        if (fixAction.action.WasPressedThisFrame())
+            _plane.Fix();
     }
 }

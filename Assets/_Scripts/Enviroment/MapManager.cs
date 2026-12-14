@@ -164,7 +164,7 @@ public class MapManager : MonoBehaviour
     // Zoom the mini map camera based on player camera zoom
     private void HandleZoom(int currentZoom)
     {
-        mapCam.orthographicSize = currentZoom * 50;
+        mapCam.orthographicSize = currentZoom * 15;
     }
 
     // Get the tile at any world position (null if that tile hasn't been generated)

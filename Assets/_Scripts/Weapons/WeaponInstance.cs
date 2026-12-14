@@ -38,6 +38,14 @@ public class WeaponInstance
         return true;
     }
 
+    public float GetResupplyCost()
+    {
+        int ammoAmount = Data.maxAmmo - Ammo;
+        float costPer = Data.costPerRound * Mathf.Max(1, _mounts.Count);
+
+        return ammoAmount * costPer;
+    }
+
     // Set ammo back to max
     public void SetAmmo()
     {

@@ -291,6 +291,7 @@ MonoBehaviour:
   baseMapUI: {fileID: 6771236103305872367}
   planes:
   - {fileID: 7048838740867126182, guid: b1179edff06060b4baaf069e0b6b153f, type: 3}
+  - {fileID: 7048838740867126182, guid: 97cea959a7ce58740baa41203bbc9578, type: 3}
 --- !u!114 &6771236103305872367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -303,7 +304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 778e6871bff8f094191fd9d45a7be8e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapUI
-  scaler: 15
+  scaler: 4
   overrideScaling: 0
   spriteSize: 0
   sprite: {fileID: 21300000, guid: 2627ca3445507c64b8d1c31bda3e256f, type: 3}

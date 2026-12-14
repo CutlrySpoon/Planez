@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a9abaa672d4b6d47af8b8dcdaa91acb, type: 3}
-  m_Name: TestPlane
+  m_Name: Plane_Hurricane
   m_EditorClassIdentifier: Assembly-CSharp::PlaneObject
-  maxHealth: 100
-  maxThrust: 25
-  turnSpeed: 90
-  turnGrip: 4
-  turnSensitivity: 400
+  maxHealth: 250
+  planeCost: 46000
+  maxThrust: 74
+  turnSpeed: 76
+  turnGrip: 6
+  turnSensitivity: 360
   steeringCurve:
     serializedVersion: 2
     m_Curve:
@@ -39,8 +40,8 @@ MonoBehaviour:
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 40
-      value: 0.5
+      time: 140
+      value: 0.25
       inSlope: 0
       outSlope: 0
       tangentMode: 136
@@ -50,22 +51,22 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  plane: {fileID: 3375184571825842823, guid: e9bc121b3d586044eadf6e2c582c1928, type: 3}
+  plane: {fileID: 3375184571825842823, guid: 14f2173464b64c549b945dcc4ac9c608, type: 3}
   rollCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
       time: 0
       value: 1
-      inSlope: -0.036928583
-      outSlope: -0.036928583
+      inSlope: -0.011720094
+      outSlope: -0.011720094
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
-      outWeight: 0.041666664
+      outWeight: 0.10818716
     - serializedVersion: 3
-      time: 40
-      value: 0.45
+      time: 140
+      value: 0.4
       inSlope: 0
       outSlope: 0
       tangentMode: 136
@@ -75,5 +76,5 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  maxRollAngle: 60
+  maxRollAngle: 50
   rollSensitivity: 0.12

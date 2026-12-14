@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -27,6 +26,8 @@ public class GameUIManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI xPosText;
     [SerializeField] TextMeshProUGUI yPosText;
     [SerializeField] TextMeshProUGUI locationText;
+    [SerializeField] TextMeshProUGUI creditsText;
+    [SerializeField] TextMeshProUGUI eloText;
     [Space(5)]
 
     [SerializeField] RectTransform weaponContent;
@@ -41,7 +42,7 @@ public class GameUIManager : MonoBehaviour
     PlaneController _plane;
     PlaneObject _planeObject;
     PlaneHealth _health;
-    WeaponController _controller;
+    WeaponController _weapons;
     TileController _currentTile;
 
     Camera _cam;
@@ -60,8 +61,11 @@ public class GameUIManager : MonoBehaviour
         if (_currentTile != null)
             mm.OnTileChanged -= HandleTileChange;
 
-        _controller.OnLoadoutChanged -= RebuildLoadout;
-        _controller.OnSelectionChanged -= HighlightSelected;
+        if (_weapons != null)
+        {
+            _weapons.OnLoadoutChanged -= RebuildLoadout;
+            _weapons.OnSelectionChanged -= HighlightSelected;
+        }
     }
 
     private void Awake()
@@ -72,12 +76,7 @@ public class GameUIManager : MonoBehaviour
     private void Start()
     {
         if (mm.CurrentTile != null) HandleTileChange(mm.CurrentTile);
-    }
 
-
-    // Update UI
-    private void Update()
-    {
         // Set references
         if (_plane == null)
         {
@@ -88,6 +87,20 @@ public class GameUIManager : MonoBehaviour
             _planeObject = _plane.GetPlaneObject();
         }
 
+        if (_weapons == null || _plane == null)
+        {
+            _weapons = _plane.GetComponent<WeaponController>();
+            if (_weapons == null) return;
+            _weapons.OnLoadoutChanged += RebuildLoadout;
+            _weapons.OnSelectionChanged += HighlightSelected;
+            RebuildLoadout();
+        }
+    }
+
+
+    // Update UI
+    private void Update()
+    {
         // Update variables
         float speed = _plane.Speed * speedScale;
         float health = _health.Health / _planeObject.maxHealth * 100;
@@ -99,15 +112,10 @@ public class GameUIManager : MonoBehaviour
         healthText.text = $"{health:F0} %";
         xPosText.text = $"xPos: {_plane.transform.position.x:F0}°";
         yPosText.text = $"yPos: {_plane.transform.position.z:F0}°";
+        creditsText.text = $"$ {gm.PlayerCredits:F0}";
+        eloText.text = $"$/M = + ${gm.PlayerElo:F0}";
 
-        if (_controller != null) return;
-        _controller = _plane.GetComponent<WeaponController>();
-        if (_controller == null) return;
-
-        // Update weapon UI
-        _controller.OnLoadoutChanged += RebuildLoadout;
-        _controller.OnSelectionChanged += HighlightSelected;
-        RebuildLoadout();
+        UpdateFactionUI(_currentTile);
     }
 
     // Update reticle
@@ -131,23 +139,23 @@ public class GameUIManager : MonoBehaviour
         reticle.position = screenPoint;
     }
 
-    // Update UI based on players current tile position
+    // Update currentTile
     void HandleTileChange(TileController tile)
     {
-        if (_currentTile != null)
-            _currentTile.OnFactionChanged -= UpdateFactionUI;
-
         _currentTile = tile;
-        _currentTile.OnFactionChanged += UpdateFactionUI;
-
-        UpdateFactionUI(_currentTile);
     }
 
     // Update UI to display current players tile position
     void UpdateFactionUI(TileController tile)
     {
         if (tile.Faction == ObjectFaction.Faction.Player)
-            locationText.text = $"TERRITORY: {tile.Faction}\nResupply? Press: X";
+        {
+            locationText.text =
+                $"TERRITORY: {tile.Faction}" +
+                $"\nFIX PLANE: (${_health.GetFixCost()}) Press: Z" +
+                $"\nRESUPPLY AMMO: (${_weapons.GetResuplyCost()}) Press: X";
+        }
+
         else
             locationText.text = $"TERRITORY: {tile.Faction}";
     }
@@ -162,14 +170,14 @@ public class GameUIManager : MonoBehaviour
             
         _items.Clear();
 
-        foreach (WeaponInstance weapon in _controller.Weapons)
+        foreach (WeaponInstance weapon in _weapons.Weapons)
         {
             WeaponListItem item = Instantiate(itemPrefab, weaponContent);
             item.Setup(weapon);
             _items.Add(item);
         }
 
-        HighlightSelected(_controller.SelectedIndex);
+        HighlightSelected(_weapons.SelectedIndex);
     }
 
     // Move selection square to be over selected weapon

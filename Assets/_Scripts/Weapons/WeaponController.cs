@@ -20,7 +20,9 @@ public class WeaponController : MonoBehaviour
     int _selected;
 
     public IReadOnlyList<WeaponInstance> Weapons => _weapons;
+    
     public int SelectedIndex => _selected;
+    public float GetResuplyCost() => Current != null ? Current.GetResupplyCost() : 0;
 
     public event System.Action OnLoadoutChanged;
     public event System.Action<int> OnSelectionChanged;
@@ -37,8 +39,13 @@ public class WeaponController : MonoBehaviour
 
         // Create a lookup for mounts by placement
         var mountLookup = new Dictionary<WeaponPlacement, WeaponPosition>();
+
         foreach (WeaponPosition m in mounts)
+        {
+            if (mountLookup.ContainsKey(m.GetPlacement()))
+                Debug.LogWarning($"Duplicate mount placement {m.GetPlacement()} on {m.name}", m);
             mountLookup[m.GetPlacement()] = m;
+        }
 
         var byAsset = new Dictionary<WeaponObject, WeaponInstance>();
 

@@ -31,6 +31,11 @@ public class BaseController : MonoBehaviour
     int _aliveCount;
     bool _alerted;
 
+    private void Awake()
+    {
+        planes = planes.OrderByDescending(p => p.GetWeighting()).ToArray();
+    }
+
     // Sets the base
     private void Start()
     {
@@ -39,8 +44,6 @@ public class BaseController : MonoBehaviour
 
         mesh.localScale = new Vector3(sizeX, 1, sizeY);
         mesh.rotation = Quaternion.Euler(0, Random.Range(0, 359), 0);
-
-        planes = planes.OrderByDescending(p => p.GetWeighting()).ToArray();
     }
 
     // Unregister from events
@@ -93,25 +96,34 @@ public class BaseController : MonoBehaviour
 
     }
 
-    // Spawn one or more planes based on weighting
+    // Spawn planes based on base budget, heaviest first
     void SpawnDefence()
     {
-        SpawnPlane();
+        float budget = (_baseID + 1) * weightScaling;
+        int spawned = 0;
 
-        float weight = (_baseID + 1) * weightScaling;
-
-        // Spawn planes based on weighting, starting with the heaviest plane first
-        while (weight > planes[_planeIndex].GetWeighting())
+        foreach (PlaneAI plane in planes)
         {
-            SpawnPlane();
-            weight -= planes[_planeIndex].GetWeighting();
+            float cost = plane.GetWeighting();
+            if (cost <= 0f) continue;
+
+            while (budget >= cost)
+            {
+                SpawnPlane(plane);
+                budget -= cost;
+                spawned++;
+            }
         }
+
+        // Guarantee at least one defender
+        if (spawned == 0)
+            SpawnPlane(planes[planes.Length - 1]);
     }
 
-    // Spawn plane and set its values as well as subscribe to its event
-    void SpawnPlane()
+    // Spawn the given plane and set its values as well as subscribe to its events
+    void SpawnPlane(PlaneAI prefab)
     {
-        PlaneAI plane = Instantiate(planes[_planeIndex], transform.position, Quaternion.identity, transform);
+        PlaneAI plane = Instantiate(prefab, transform.position, Quaternion.identity, transform);
         plane.SetFaction(_faction);
         _spawnedPlanes.Add(plane);
 
@@ -166,6 +178,7 @@ public class BaseController : MonoBehaviour
 
     void OnDefenceDestroyed()
     {
+        gm.AddElo(5000 * _baseID);
         SetFaction(Faction.Player);
         _tile.SetFaction(Faction.Player);
     }

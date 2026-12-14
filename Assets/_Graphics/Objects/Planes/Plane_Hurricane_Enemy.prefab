@@ -76,7 +76,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 778e6871bff8f094191fd9d45a7be8e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapUI
-  scaler: 10
+  scaler: 2
   overrideScaling: 0
   spriteSize: 1000
   sprite: {fileID: 21300000, guid: 5b3efcc1ff04c06429705110c7d5a98b, type: 3}
@@ -153,10 +153,10 @@ GameObject:
   - component: {fileID: 515869471673141957}
   - component: {fileID: 6099983724936380273}
   - component: {fileID: 3959008940235362398}
-  - component: {fileID: 2804660554648850673}
   - component: {fileID: 1469906563423935241}
+  - component: {fileID: 6819361984389676940}
   m_Layer: 11
-  m_Name: TestEnemy
+  m_Name: Plane_Hurricane_Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -191,23 +191,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b0c4454b1a55af4c8f113beb4e28159, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  planeWeighting: 50
+  planeWeighting: 350
   maxTurnAngle: 30
-  reactionTime: 0.25
+  reactionTime: 0.22
   reactionSize: 2
-  shootingRange: 120
+  shootingRange: 140
   patrolRadius: 500
   arriveDistance: 75
   patrolThrottle: 0.5
-  detectRange: 400
-  provokedRange: 1200
-  followDistance: 12
-  avoidDistance: 10
-  avoidWidth: 50
+  detectRange: 550
+  provokedRange: 1500
+  followDistance: 16
+  avoidDistance: 14
+  avoidWidth: 65
   distanceGain: 0.5
   throttleResponse: 0.1
   maxLeadTime: 2
-  fleeRange: 75
+  fleeRange: 120
   weaveForce: 35
   weaveFrequency: 3
 --- !u!114 &515869471673141957
@@ -222,10 +222,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60583a31851d9e84c81a981a13f8de3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneController
-  plane: {fileID: 11400000, guid: afccdfc64b09ca84abb77089e19b1154, type: 2}
+  plane: {fileID: 11400000, guid: 687a197fa79be484c88ceead61a3dff1, type: 2}
   meshParent: {fileID: 2634916902225998654}
   weapons: {fileID: 6099983724936380273}
   testingLoadout:
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 0
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 1
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 2
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 3
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 4
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 5
+  - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
+    placement: 6
   - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
     placement: 3
 --- !u!114 &6099983724936380273
@@ -253,27 +267,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneHealth
   isPlayerPlane: 0
---- !u!65 &2804660554648850673
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5363421687544802341}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2, y: 2, z: 2}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &1469906563423935241
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -301,3 +294,24 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 84
   m_CollisionDetection: 0
+--- !u!135 &6819361984389676940
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5363421687544802341}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 2
+  m_Center: {x: 0, y: 0, z: 0}

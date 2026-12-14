@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Gun_Avenger
   m_EditorClassIdentifier: Assembly-CSharp::GunObject
   weaponName: GAU-8/A 30mm
+  weaponCost: 227000
+  costPerRound: 128
   damage: 2
   fireRate: 65
   maxAmmo: 1150

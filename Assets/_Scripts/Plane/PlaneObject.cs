@@ -9,6 +9,7 @@ public class PlaneObject : ScriptableObject
 {
     [Header("Plane Settings")]
     public int maxHealth; // Max health of the plane
+    public float planeCost; // Credits price of the plane
     public float maxThrust; // Speed multiplier at full throttle
     public float turnSpeed; // Max turn rate
     public float turnGrip; // Strength of cancelling slide

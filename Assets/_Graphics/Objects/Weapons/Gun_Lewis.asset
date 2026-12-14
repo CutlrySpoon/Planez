@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Gun_Lewis
   m_EditorClassIdentifier: Assembly-CSharp::GunObject
   weaponName: M1917 .303
+  weaponCost: 5780
+  costPerRound: 1
   damage: 10
   fireRate: 10
   maxAmmo: 97
