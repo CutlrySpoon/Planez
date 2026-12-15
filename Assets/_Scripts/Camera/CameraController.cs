@@ -43,7 +43,9 @@ public class CameraController : MonoBehaviour
     private void OnDisable()
     {
         zoomAction.action.Disable();
-        mm.OnZoomChanged -= HandleZoom;
+
+        if (mm != null)
+            mm.OnZoomChanged -= HandleZoom;
     }
 
     private void Start()

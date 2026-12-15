@@ -19,6 +19,7 @@ public class PlaneObject : ScriptableObject
 
     [Header("Visuals")]
     public PlanePrefab plane;
+    public WeaponContent[] availableWeapons;
     public AnimationCurve rollCurve;
     public float maxRollAngle;
     public float rollSensitivity;

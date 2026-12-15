@@ -178,7 +178,7 @@ public class BaseController : MonoBehaviour
 
     void OnDefenceDestroyed()
     {
-        gm.AddElo(5000 * _baseID);
+        gm.AddElo(2500 * _baseID);
         SetFaction(Faction.Player);
         _tile.SetFaction(Faction.Player);
     }

@@ -10,6 +10,7 @@ using static GameManager;
 public class PlaneHealth : MonoBehaviour, IDamageable
 {
     [SerializeField] bool isPlayerPlane = false;
+    [SerializeField] GameObject explosionPrefab;
 
 
     PlaneController _plane;
@@ -63,8 +64,10 @@ public class PlaneHealth : MonoBehaviour, IDamageable
     // Death function
     void Die()
     {
+        Instantiate(explosionPrefab, _plane.transform.position, transform.rotation);
+
         if (isPlayerPlane)
-            SceneManager.LoadScene("GameScene");
+            SceneManager.LoadScene("MainScene");
 
         else
         {

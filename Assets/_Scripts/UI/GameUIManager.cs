@@ -58,7 +58,7 @@ public class GameUIManager : MonoBehaviour
     // Deregister events
     private void OnDestroy()
     {
-        if (_currentTile != null)
+        if (_currentTile != null && mm != null)
             mm.OnTileChanged -= HandleTileChange;
 
         if (_weapons != null)

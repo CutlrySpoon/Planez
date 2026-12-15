@@ -20,8 +20,16 @@ public class MapUI : MonoBehaviour
     Renderer _matRender;
     SpriteRenderer _spriteRender;
 
-    void OnEnable() => mm.OnZoomChanged += HandleZoom;
-    void OnDisable() => mm.OnZoomChanged -= HandleZoom;
+    void OnEnable()
+    {   
+        mm.OnZoomChanged += HandleZoom;
+    }
+
+    void OnDisable()
+    {
+        if (mm != null)
+         mm.OnZoomChanged -= HandleZoom;
+    }
 
     void Awake()
     {

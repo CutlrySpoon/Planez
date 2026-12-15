@@ -26,11 +26,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    [SerializeField] float startingCredits;
+    [SerializeField] float startingElo;
+
 
     public GameObject Player { get; private set; }
     public int BaseCount { get; private set; }
     public float PlayerCredits { get; private set; }
     public float PlayerElo { get; private set; }
+    public float LoadoutCost { get; private set; }
+    public bool PlayerSet { get; private set; }
 
 
     public Color playerColour;
@@ -38,9 +43,9 @@ public class GameManager : MonoBehaviour
     public Color enemyColour;
     [Space(5)]
 
-    [SerializeField] float startingCredits;
-    [SerializeField] float startingElo;
 
+    PlaneObject _planeObject;
+    LoadoutEntry[] _loadout;
 
     float _time;
 
@@ -55,6 +60,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
 
+        BaseCount = 0;
         PlayerCredits = startingCredits;
         PlayerElo = startingElo;
     }
@@ -62,6 +68,16 @@ public class GameManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         BaseCount = 0;
+        LoadoutCost = 0;
+        PlayerElo = startingElo;
+        PlayerSet = false;
+
+        if (Player != null && _planeObject != null)
+        {
+            PlaneController plane = Player.GetComponent<PlaneController>();
+            plane.SetPlane(_planeObject);
+            plane.SetLoadout(_loadout);
+        }
     }
 
     private void OnDestroy()
@@ -108,5 +124,20 @@ public class GameManager : MonoBehaviour
             PlayerCredits += PlayerElo;
             _time = 0;
         }
+    }
+
+    public void SetPlayerPlane(PlaneObject plane)
+    {
+        _planeObject = plane;
+        PlayerSet = false;
+    }
+
+    public void SetPlayerLoadout(LoadoutEntry[] loadout, float cost)
+    {
+        _loadout = loadout;
+        LoadoutCost = cost;
+
+        if (loadout != null)
+            PlayerSet = true;
     }
 }

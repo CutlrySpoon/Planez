@@ -52,6 +52,13 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   plane: {fileID: 3375184571825842823, guid: 14f2173464b64c549b945dcc4ac9c608, type: 3}
+  availableWeapons:
+  - {fileID: 4587742384936858793, guid: af2ac96ac6c17ad43807d86dd010f671, type: 3}
+  - {fileID: 4587742384936858793, guid: 9a3ca2079807fc041870f878f423797d, type: 3}
+  - {fileID: 4587742384936858793, guid: 322fc0d2de5ec3442ab5cbe2b68707ad, type: 3}
+  - {fileID: 4587742384936858793, guid: 20f4c54b51e1dd14f9e1a75c27925a2f, type: 3}
+  - {fileID: 4587742384936858793, guid: a3b28e8c910b132408b9b4c7a6a9aa2f, type: 3}
+  - {fileID: 4587742384936858793, guid: 8fdfbf90b4e31bc4681ecc3e110d1a6a, type: 3}
   rollCurve:
     serializedVersion: 2
     m_Curve:

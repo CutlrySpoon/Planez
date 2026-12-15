@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using static GameManager;
 using static ObjectFaction;
 
@@ -10,25 +9,10 @@ using static ObjectFaction;
 // By OS
 
 // Ensure script executes before others to remove race conditions
-[DefaultExecutionOrder(-100)]
+[DefaultExecutionOrder(-200)]
 public class MapManager : MonoBehaviour
 {
-    private static MapManager instance;
-
-    // Check if instance exists already.
-    public static MapManager mm
-    {
-        get
-        {
-            if (instance == null)
-            {
-                GameObject obj = new GameObject("MapManager");
-                instance = obj.AddComponent<MapManager>();
-            }
-
-            return instance;
-        }
-    }
+    public static MapManager mm { get; private set; }
 
     [Header("Settings")]
     [SerializeField] int tileSize;
@@ -70,26 +54,20 @@ public class MapManager : MonoBehaviour
     void OnDisable() => OnZoomChanged -= HandleZoom;
 
 
-    private void Awake()
+    void Awake()
     {
-        instance = this;
-    }
-
-    private void Start()
-    {
-        SceneManager.sceneLoaded += OnSceneLoaded;
-    }
-
-    // Reset map on scene load
-    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        foreach (TileController tile in _tiles.Values)
+        if (mm != null && mm != this)
         {
-            if (tile != null)
-                Destroy(tile.gameObject);
+            Destroy(gameObject); 
+            return;
         }
 
-        _tiles.Clear();
+        mm = this;
+    }
+
+    void OnDestroy()
+    {
+        if (mm == this) mm = null;
     }
 
     private void Update()

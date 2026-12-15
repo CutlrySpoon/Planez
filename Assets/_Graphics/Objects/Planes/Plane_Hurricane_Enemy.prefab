@@ -191,7 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b0c4454b1a55af4c8f113beb4e28159, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  planeWeighting: 350
+  planeWeighting: 220
   maxTurnAngle: 30
   reactionTime: 0.22
   reactionSize: 2
@@ -225,7 +225,7 @@ MonoBehaviour:
   plane: {fileID: 11400000, guid: 687a197fa79be484c88ceead61a3dff1, type: 2}
   meshParent: {fileID: 2634916902225998654}
   weapons: {fileID: 6099983724936380273}
-  testingLoadout:
+  loadout:
   - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
     placement: 0
   - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
@@ -241,7 +241,7 @@ MonoBehaviour:
   - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
     placement: 6
   - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
-    placement: 3
+    placement: 7
 --- !u!114 &6099983724936380273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,6 +267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneHealth
   isPlayerPlane: 0
+  explosionPrefab: {fileID: 2726768995256360681, guid: 3a60252916b97164682e85d586e3a4ce, type: 3}
 --- !u!54 &1469906563423935241
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -225,9 +225,9 @@ MonoBehaviour:
   plane: {fileID: 11400000, guid: afccdfc64b09ca84abb77089e19b1154, type: 2}
   meshParent: {fileID: 2634916902225998654}
   weapons: {fileID: 6099983724936380273}
-  testingLoadout:
+  loadout:
   - weapon: {fileID: 11400000, guid: cb3f57cf8d6e2124886635e442ba6733, type: 2}
-    placement: 8
+    placement: 10
 --- !u!114 &6099983724936380273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -253,6 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneHealth
   isPlayerPlane: 0
+  explosionPrefab: {fileID: 2726768995256360681, guid: 3a60252916b97164682e85d586e3a4ce, type: 3}
 --- !u!54 &1469906563423935241
 Rigidbody:
   m_ObjectHideFlags: 0

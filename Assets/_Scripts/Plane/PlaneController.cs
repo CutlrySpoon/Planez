@@ -16,7 +16,7 @@ public class PlaneController : MonoBehaviour
 
     [Header("Weapons")]
     [SerializeField] WeaponController weapons;
-    [SerializeField] LoadoutEntry[] testingLoadout;
+    [SerializeField] LoadoutEntry[] loadout;
 
 
     // Input
@@ -70,10 +70,12 @@ public class PlaneController : MonoBehaviour
         _health = GetComponent<PlaneHealth>();
 
         // ##### TEMP #####
-        if (plane != null)
+        if (_currentMesh == null && plane != null)
         {
             SetPlane(plane);
-            weapons.Setup(testingLoadout, _currentMesh.GetComponent<PlanePrefab>().GetWeaponPos());
+
+            if (loadout != null && loadout.Length > 0)
+                SetLoadout(loadout);
         }
     }
 
@@ -97,7 +99,7 @@ public class PlaneController : MonoBehaviour
     }
 
     // Set local data based on plane object 
-    void SetPlane(PlaneObject planeObject)
+    public void SetPlane(PlaneObject planeObject)
     {
         if (_currentMesh != null)
             Destroy(_currentMesh);
@@ -116,6 +118,11 @@ public class PlaneController : MonoBehaviour
         _rollSensitivity = plane.rollSensitivity;
 
         _currentMesh = Instantiate(_mesh, transform.position, transform.rotation, meshParent);
+    }
+
+    public void SetLoadout(LoadoutEntry[] loadout)
+    {
+        weapons.Setup(loadout, _currentMesh.GetComponent<PlanePrefab>().GetWeaponPos());
     }
 
     // Converts world space velocity to local
