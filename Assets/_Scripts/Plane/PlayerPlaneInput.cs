@@ -25,6 +25,7 @@ public class PlayerPlaneInput : MonoBehaviour
         _weapon = GetComponent<WeaponController>();
     }
 
+    // On enable, enable everything x
     private void OnEnable()
     {
         steerAction.action.Enable();
@@ -33,6 +34,7 @@ public class PlayerPlaneInput : MonoBehaviour
         switchAction.action.Enable();
     }
 
+    // On disable, disable everything!
     private void OnDisable()
     {
         steerAction.action.Disable();
@@ -41,9 +43,10 @@ public class PlayerPlaneInput : MonoBehaviour
         switchAction.action.Disable();
     }
 
-    // Set input values to plane controller
+    // Pass input values to plane controller
     private void Update()
     {
+        // Dont try to control a plane that doesnt exist (bad idea)
         if (_plane == null) return;
 
         _plane.Steer = steerAction.action.ReadValue<float>();

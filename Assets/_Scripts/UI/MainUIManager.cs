@@ -3,7 +3,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using static GameManager;
-using Unity.VisualScripting;
+
+// UI manager for main menu scene
+
+// By OS
 
 public class MainUIManager : MonoBehaviour
 {
@@ -30,7 +33,8 @@ public class MainUIManager : MonoBehaviour
     float _planeCost;
     float _weaponCost;
 
-
+    
+    // Set panels and UI at start
     private void Start()
     {
         playMenu.SetActive(true);
@@ -41,6 +45,9 @@ public class MainUIManager : MonoBehaviour
         playerCreditsText.text = $"Available Credits: ${gm.PlayerCredits}";
     }
 
+    // Update UI based on player selection
+    // (I could have made this better by using events)
+    // But that is too much effort rn and icba
     private void FixedUpdate()
     {
         _weaponCost = gm.LoadoutCost;
@@ -53,17 +60,23 @@ public class MainUIManager : MonoBehaviour
         UpdateError();
     }
 
+    // Set weapons scroll view content list based on chosen plane
     void UpdateWeaponsUI(PlaneObject plane)
     {
+        // Clear content
         foreach (WeaponContent weapon in _currentWeapons)
             Destroy(weapon.gameObject);
 
+        // Clear any previous player selected weapons as new plane has new weapons
         _currentWeapons.Clear();
 
+        // Populate scroll view with new weapons
         foreach (WeaponContent prefab in plane.availableWeapons)
             _currentWeapons.Add(Instantiate(prefab, weaponsContentParent));
     }
 
+    // Update error message to prevent player from starting game
+    // Either without a plane / gun or selection is too expensive
     void UpdateError()
     {
         bool notSet = !gm.PlayerSet;
@@ -71,6 +84,7 @@ public class MainUIManager : MonoBehaviour
 
         errorObject.SetActive(notSet || tooExpensive);
 
+        // Update error message
         if (notSet)
             errorText.text = "Insufficient Selection";
 
@@ -78,7 +92,7 @@ public class MainUIManager : MonoBehaviour
             errorText.text = "Insufficient Funds";
     }
 
-
+    // BUTTONS!!!
     public void OnPlayMenuButtonPress()
     {
         playMenu.SetActive(true);
@@ -103,7 +117,6 @@ public class MainUIManager : MonoBehaviour
     public void OnPlaneSelectButtonPress(PlaneObject plane)
     {
         gm.SetPlayerPlane(plane);
-        gm.SetPlayerLoadout(null, 0);
         _planeCost = plane.planeCost;
 
         UpdateWeaponsUI(plane);

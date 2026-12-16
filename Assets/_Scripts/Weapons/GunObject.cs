@@ -1,6 +1,7 @@
 using UnityEngine;
 
 // Gun scriptable object for shooting weapons
+// The actual shoot function with weapon data
 
 // By OS
 

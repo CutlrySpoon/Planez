@@ -12,7 +12,6 @@ public class PlaneHealth : MonoBehaviour, IDamageable
     [SerializeField] bool isPlayerPlane = false;
     [SerializeField] GameObject explosionPrefab;
 
-
     PlaneController _plane;
 
     public float Health { get; private set; }
@@ -52,6 +51,7 @@ public class PlaneHealth : MonoBehaviour, IDamageable
             Die();
     }
 
+    // Return the price of plane fixing
     public float GetFixCost()
     {
         PlaneObject plane = _plane.GetPlaneObject();
@@ -64,8 +64,11 @@ public class PlaneHealth : MonoBehaviour, IDamageable
     // Death function
     void Die()
     {
+        // Blow tf up (big death)
         Instantiate(explosionPrefab, _plane.transform.position, transform.rotation);
 
+        // Just send the player back to the lobby
+        // I am not adding a death screen
         if (isPlayerPlane)
             SceneManager.LoadScene("MainScene");
 

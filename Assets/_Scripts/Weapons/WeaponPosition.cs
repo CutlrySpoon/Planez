@@ -5,6 +5,8 @@ using UnityEngine;
 // By OS
 
 // Name for placement of weapon on plane, used for loadout and mount selection
+// I didnt want to find a better way to do this
+// 12 enums it is. (I dont even use all of them)
 public enum WeaponPlacement
 {
     Wing_Left1,
@@ -27,5 +29,5 @@ public class WeaponPosition : MonoBehaviour
     [SerializeField] WeaponPlacement placement;
     public WeaponPlacement GetPlacement() { return placement; }
 
-    public Vector3 position => transform.position;
+    public Transform Transform => transform;
 }

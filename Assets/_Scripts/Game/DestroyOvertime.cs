@@ -1,5 +1,11 @@
 using UnityEngine;
 
+// This completely discombobulates a gameobject over time
+// Used on explosion vfx to clean up
+// I really couldnt be asked to create a vfx pooling system for something so small zzzz
+
+// By me ofc 
+
 public class DestroyOvertime : MonoBehaviour
 {
     [SerializeField] int maxTime;

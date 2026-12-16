@@ -2,7 +2,7 @@ using UnityEngine;
 using static GameManager;
 using static ObjectFaction;
 
-// Plane AI controller
+// Plane AI controller for a simple yet overcomplicated state machine
 
 // By OS
 

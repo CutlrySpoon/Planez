@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Weapon controller for shooting weapons, which manages a loadout of WeaponInstances
+// Weapon controller for managing weapons
+// Weapon selection, weapon mounts and input handling
 
 // By OS
 

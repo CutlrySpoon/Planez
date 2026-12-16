@@ -65,7 +65,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Mounts: \n\t1x RW\n\t1x LW"
+  m_text: 'Mounts:
+
+
+    Underside Cannon'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -109,7 +112,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -745,7 +748,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponContent
   loadout:
   - weapon: {fileID: 11400000, guid: 08cd8cd1fe402dd429ea4aeb5f3d2326, type: 2}
-    placement: 10
+    placement: 8
   nameText: {fileID: 1116750594408589787}
   damageText: {fileID: 2006486709929369200}
   costText: {fileID: 7916055732876275963}

@@ -32,7 +32,10 @@ public class WeaponInstance
 
         // Shoot from all mounts
         foreach (WeaponPosition mount in _mounts)
-            Data.Fire(mount.position, aim);
+            Data.Fire(mount.Transform.position, aim);
+
+        if (Data.shootSound != null && _mounts.Count > 0)
+            AudioManager.am.Play(Data.shootSound, _mounts[0].Transform, Data.shootVolume);
 
         Ammo--;
         return true;

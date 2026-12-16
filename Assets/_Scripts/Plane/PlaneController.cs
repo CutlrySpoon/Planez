@@ -51,6 +51,7 @@ public class PlaneController : MonoBehaviour
     PlaneHealth _health;
 
 
+    // Register player with gm
     private void OnEnable()
     {
         if (gm.Player == null)
@@ -70,6 +71,8 @@ public class PlaneController : MonoBehaviour
         _health = GetComponent<PlaneHealth>();
 
         // ##### TEMP #####
+        // This is no longer temp
+        // It assigns weapons from inspector to loadout (used only on ai planes)
         if (_currentMesh == null && plane != null)
         {
             SetPlane(plane);
@@ -79,6 +82,7 @@ public class PlaneController : MonoBehaviour
         }
     }
 
+    // Update visual roll
     private void LateUpdate()
     {
         if (plane == null) return;
@@ -120,6 +124,7 @@ public class PlaneController : MonoBehaviour
         _currentMesh = Instantiate(_mesh, transform.position, transform.rotation, meshParent);
     }
 
+    // Public function to set loadout from outside this script
     public void SetLoadout(LoadoutEntry[] loadout)
     {
         weapons.Setup(loadout, _currentMesh.GetComponent<PlanePrefab>().GetWeaponPos());
@@ -186,6 +191,8 @@ public class PlaneController : MonoBehaviour
     }
 
 
+    // Input to be set by outside scripts allowing universal plane controller
+    // For both player input and plane ai state machine
     public float Throttle
     {
         get => _throttle;
@@ -204,13 +211,15 @@ public class PlaneController : MonoBehaviour
             weapons.Fire(pressedThisFrame);
     }
 
-    // Reset ammo and health
+    // Reset ammo and health on player input at player base
     public void Resupply()
     {
         if (mm.CurrentTile.Faction != ObjectFaction.Faction.Player) return;
 
         if (gm.PlayerCredits < weapons.GetResuplyCost()) return;
 
+        // Max out currently selected ammo
+        // And take the players money based on ammo price and count
         gm.TakeCredits(weapons.GetResuplyCost());
         weapons.Resupply();
     }
@@ -224,6 +233,8 @@ public class PlaneController : MonoBehaviour
 
         if (gm.PlayerCredits < cost) return;
 
+        // Max out plane health
+        // And take the players money based on plane price and health lost
         gm.TakeCredits(cost);
         _health.SetHealth();
     }

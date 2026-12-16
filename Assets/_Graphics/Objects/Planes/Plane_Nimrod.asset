@@ -55,8 +55,9 @@ MonoBehaviour:
   availableWeapons:
   - {fileID: 4587742384936858793, guid: fac530731d217b8458964311494d8491, type: 3}
   - {fileID: 4587742384936858793, guid: af2ac96ac6c17ad43807d86dd010f671, type: 3}
+  - {fileID: 4587742384936858793, guid: cfecf368aa4af134c8ca4a28a4937e0a, type: 3}
+  - {fileID: 4587742384936858793, guid: cd60b31f6ebb2e54d8c481ae74d2b213, type: 3}
   - {fileID: 4587742384936858793, guid: 4674cebcbd3957642a57ee588faf29fd, type: 3}
-  - {fileID: 4587742384936858793, guid: 20f4c54b51e1dd14f9e1a75c27925a2f, type: 3}
   rollCurve:
     serializedVersion: 2
     m_Curve:

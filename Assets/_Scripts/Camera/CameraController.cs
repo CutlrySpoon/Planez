@@ -40,6 +40,7 @@ public class CameraController : MonoBehaviour
         mm.OnZoomChanged += HandleZoom;
     }
 
+    // Unsubscibe on disable
     private void OnDisable()
     {
         zoomAction.action.Disable();
@@ -92,6 +93,7 @@ public class CameraController : MonoBehaviour
         camParent.position = Vector3.SmoothDamp(camParent.position, desired, ref _followVelocity, _currentFollowSmooth);
     }
 
+    // Sets how close to follow target based on zoom level
     void HandleZoom(int currentZoom)
     {
         float smooth = (followSmoothTime / 100) * currentZoom;

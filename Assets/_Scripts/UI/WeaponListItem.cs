@@ -18,6 +18,7 @@ public class WeaponListItem : MonoBehaviour
     public void Setup(WeaponInstance weapon)
     {
         _weapon = weapon;
+        image.sprite = _weapon.Data.weaponUI;
         weaponName.text = _weapon.Data.weaponName;
     }
     

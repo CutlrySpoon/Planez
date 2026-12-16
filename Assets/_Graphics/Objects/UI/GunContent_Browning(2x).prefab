@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Mounts: \n\t1x RW\n\t1x LW"
+  m_text: "Mounts: \n\nWing Guns"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -700,7 +700,7 @@ GameObject:
   - component: {fileID: 8283278549280737318}
   - component: {fileID: 3102333528387468890}
   m_Layer: 5
-  m_Name: GunContent_Avenger(2x)
+  m_Name: GunContent_Browning(2x)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -744,9 +744,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponContent
   loadout:
-  - weapon: {fileID: 11400000, guid: 08cd8cd1fe402dd429ea4aeb5f3d2326, type: 2}
+  - weapon: {fileID: 11400000, guid: bacfd450c14eccb4a900beb7b972fe98, type: 2}
     placement: 0
-  - weapon: {fileID: 11400000, guid: 08cd8cd1fe402dd429ea4aeb5f3d2326, type: 2}
+  - weapon: {fileID: 11400000, guid: bacfd450c14eccb4a900beb7b972fe98, type: 2}
     placement: 4
   nameText: {fileID: 1116750594408589787}
   damageText: {fileID: 2006486709929369200}

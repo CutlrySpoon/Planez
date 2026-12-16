@@ -1,7 +1,7 @@
 using UnityEngine;
 using static MapManager;
 
-// Mini-Map sprite UI setter and controller
+// Script for setting and controlling sprites UI to display on minimap
 
 // By OS
 
@@ -31,6 +31,7 @@ public class MapUI : MonoBehaviour
          mm.OnZoomChanged -= HandleZoom;
     }
 
+    // Assign variables
     void Awake()
     {
         _matRender = GetComponentInChildren<Renderer>();
@@ -63,7 +64,7 @@ public class MapUI : MonoBehaviour
         _spriteRender.transform.localScale = new Vector3(spriteSize, spriteSize, spriteSize);
         _spriteRender.sprite = sprite;
 
-        // Fix tiling for custom sprites 
+        // Fix tiling for custom sprites (32x32px)
         if (_spriteRender.drawMode == SpriteDrawMode.Tiled)
             _spriteRender.size = new Vector2(1.32f, 1.32f);
     }

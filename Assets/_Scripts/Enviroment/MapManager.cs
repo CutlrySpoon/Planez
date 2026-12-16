@@ -118,11 +118,16 @@ public class MapManager : MonoBehaviour
     void PlaceTile(Vector2Int coord)
     {
         TileController tile = Instantiate(tilePrefab, ChunkToWorld(coord), Quaternion.identity, tileParent);
-        tile.SetSize(tileSize / 10);
+        tile.SetSize(tileSize / 10); // Divide by 10 because planes are scaled differently for no reason (1plane = 10world)
+
+        // Add to tiles list
         _tiles.Add(coord, tile);
 
+        // Spawn player base on origin
         if (coord == Vector2Int.zero)
             tile.SpawnBase(Faction.Player, true);
+
+        // Run base spawning logic on other tiles
         else
             tile.CheckSpawnBase(baseSpawnChance, safeAreaRadius);
     }

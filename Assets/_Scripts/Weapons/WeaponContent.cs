@@ -2,6 +2,10 @@ using TMPro;
 using UnityEngine;
 using static GameManager;
 
+// Simple UI for displaying weapon data to select weapon in main menu
+
+// By OS
+
 public class WeaponContent : MonoBehaviour
 {
     [SerializeField] LoadoutEntry[] loadout;
@@ -13,6 +17,7 @@ public class WeaponContent : MonoBehaviour
     [SerializeField] TextMeshProUGUI fireRateText;
     [SerializeField] TextMeshProUGUI ammoText;
 
+    // Set UI to display weapon data
     private void Start()
     {
         WeaponObject weapon = loadout[0].weapon;
@@ -24,9 +29,10 @@ public class WeaponContent : MonoBehaviour
         ammoText.text = $"Ammo: {weapon.maxAmmo}";
     }
 
+    // Assing weapons to game manager to store loadout data between scenes
     public void OnContentButtonPress()
     {
-        float cost = loadout[0].weapon.weaponCost * loadout.Length;
-        gm.SetPlayerLoadout(loadout, cost);
+        foreach (LoadoutEntry entry in loadout)
+            gm.SetPlayerLoadout(entry);
     }
 }

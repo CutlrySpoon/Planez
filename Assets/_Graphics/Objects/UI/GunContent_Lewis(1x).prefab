@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Mounts: \n\t1x RW\n\t1x LW"
+  m_text: "Mounts: \n\nUnderside Gun"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -745,7 +745,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponContent
   loadout:
   - weapon: {fileID: 11400000, guid: 6f2af3850375c4a429e637b4a5d833f7, type: 2}
-    placement: 10
+    placement: 8
   nameText: {fileID: 1116750594408589787}
   damageText: {fileID: 2006486709929369200}
   costText: {fileID: 7916055732876275963}

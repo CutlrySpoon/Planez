@@ -53,12 +53,15 @@ MonoBehaviour:
     m_RotationOrder: 4
   plane: {fileID: 3375184571825842823, guid: 14f2173464b64c549b945dcc4ac9c608, type: 3}
   availableWeapons:
+  - {fileID: 4587742384936858793, guid: fac530731d217b8458964311494d8491, type: 3}
   - {fileID: 4587742384936858793, guid: af2ac96ac6c17ad43807d86dd010f671, type: 3}
   - {fileID: 4587742384936858793, guid: 9a3ca2079807fc041870f878f423797d, type: 3}
   - {fileID: 4587742384936858793, guid: 322fc0d2de5ec3442ab5cbe2b68707ad, type: 3}
-  - {fileID: 4587742384936858793, guid: 20f4c54b51e1dd14f9e1a75c27925a2f, type: 3}
-  - {fileID: 4587742384936858793, guid: a3b28e8c910b132408b9b4c7a6a9aa2f, type: 3}
-  - {fileID: 4587742384936858793, guid: 8fdfbf90b4e31bc4681ecc3e110d1a6a, type: 3}
+  - {fileID: 4587742384936858793, guid: cfecf368aa4af134c8ca4a28a4937e0a, type: 3}
+  - {fileID: 4587742384936858793, guid: cd60b31f6ebb2e54d8c481ae74d2b213, type: 3}
+  - {fileID: 4587742384936858793, guid: cc6f1edca1ee5e3449f1f4b67d50ef5e, type: 3}
+  - {fileID: 4587742384936858793, guid: b562dcf9f3cab964c89c9e9da66a8778, type: 3}
+  - {fileID: 4587742384936858793, guid: 4674cebcbd3957642a57ee588faf29fd, type: 3}
   rollCurve:
     serializedVersion: 2
     m_Curve:
