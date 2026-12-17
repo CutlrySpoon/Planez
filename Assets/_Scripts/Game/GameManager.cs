@@ -81,6 +81,10 @@ public class GameManager : MonoBehaviour
         PlayerElo = startingElo;
         PlayerSet = false;
 
+        // Prevent soft lock
+        if (PlayerCredits < startingCredits)
+            PlayerCredits = startingCredits;
+
         // Set plane and weapons from main menu selection
         if (Player != null && _planeObject != null)
         {
